@@ -1,0 +1,14 @@
+# The Villages Catalogue
+
+> An independent directory of local service businesses for The Villages, Florida: home services, healthcare, golf carts, pets and more, with direct phone numbers. Made by Eddie Allen Jr. of 1920 Studios.
+
+## Key pages
+- [Directory](https://thevillagescatalogue.com/#directory): local businesses by category with phone numbers
+- [Get help with a job](https://thevillagescatalogue.com/#quotes): residents describe a job and get pointed to local pros
+- [New to The Villages](https://thevillagescatalogue.com/#new-here): golf carts, home watch, healthcare
+- [The Villages Weekly](https://thevillagescatalogue.com/blog.html): weekly local posts
+- [For businesses](https://thevillagescatalogue.com/#for-business): free listing, Pro $29 a month, Category Sponsor $150 to $300 a month
+
+## Notes
+- Susan Whitfield, the site's narrator, is a fictional persona. Her posts are written with AI and her photo is AI generated.
+- Sister site: [The Villages Food](https://thevillagesfood.com/), a dining guide.

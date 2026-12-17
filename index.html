@@ -3,136 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Villages Catalogue — the directory for everything else</title>
-<style>
-  :root{--navy:#0B3D5C;--teal:#0E7C86;--green:#2E7D32;--gold:#C9971C;--bg:#F4F7F9;--card:#fff;--ink:#1B2631;--grey:#566573;--line:#D9E2E7;--feat:#FFF6E0}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-  header{background:var(--teal);color:#fff;padding:16px 0}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .logo{font-size:24px;font-weight:800}.logo span{color:var(--gold)}
-  .tagline{color:#cfeef1;font-size:15px}
-  .hero{background:linear-gradient(180deg,#0B3D5C,#0E7C86);color:#fff;padding:26px 0 22px}
-  .hero h1{font-size:30px;line-height:1.2;margin-bottom:8px}
-  .hero p{color:#dbeef1;font-size:18px;max-width:780px}
-  .search{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-  .search input{flex:1;min-width:240px;padding:14px 16px;border:none;border-radius:10px;font-size:17px}
-  .search button{background:var(--gold);color:#3a2c00;border:none;font-weight:700;font-size:17px;padding:14px 22px;border-radius:10px;cursor:pointer}
-  .cats{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
-  .catrow{display:flex;gap:10px;flex-wrap:wrap}
-  .chip{border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;font-size:15px;font-weight:600;background:#fff;user-select:none}
-  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-  section{padding:24px 0}
-  h2{font-size:22px;color:var(--navy);margin-bottom:4px}
-  .sub{color:var(--grey);margin-bottom:16px;font-size:15px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;transition:.15s}
-  .card.feat{background:var(--feat);border-color:#EAD08A;box-shadow:0 4px 14px rgba(201,151,28,.15)}
-  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-  .spon{position:absolute;top:0;right:0;background:var(--gold);color:#3a2c00;font-size:11px;font-weight:800;padding:4px 10px;border-bottom-left-radius:10px;text-transform:uppercase;letter-spacing:.4px}
-  .cname{font-size:20px;font-weight:800;padding-right:90px}
-  .cat{display:inline-block;background:#E7F0FF;color:#13408f;font-size:13px;font-weight:700;padding:3px 9px;border-radius:7px;margin:6px 0}
-  .meta{color:var(--grey);font-size:15px;margin:2px 0 8px}
-  .stars{color:var(--gold);font-weight:800}
-  .verified{color:var(--green);font-weight:700;font-size:14px}
-  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .mini{border:1.5px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
-  .mini.fill{background:var(--teal);color:#fff}
-  .lead{background:var(--green);border:none;color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
-  .ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .evcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:14px}
-  .evcard .d{color:var(--teal);font-weight:800;font-size:14px}
-  .evcard h3{font-size:17px;margin:3px 0}
-  .evcard .w{color:var(--grey);font-size:14px}
-  .promo{background:var(--navy);color:#fff;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  .promo h2{color:#fff}.promo p{color:#cde0e6;font-size:15px;max-width:560px}
-  .btn{background:var(--gold);color:#3a2c00;border:none;font-weight:800;font-size:16px;padding:13px 22px;border-radius:10px;cursor:pointer}
-  .news{background:#E8F3E9;border:1px solid #BFE0C4;border-radius:14px;padding:22px;text-align:center}
-  .news h2{color:var(--green)}.news .f{display:flex;gap:10px;max-width:480px;margin:14px auto 0;flex-wrap:wrap}
-  .news input{flex:1;min-width:200px;padding:13px;border:1.5px solid #BFE0C4;border-radius:10px;font-size:16px}
-  .modal{position:fixed;inset:0;background:rgba(11,61,92,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
-  .modal.show{display:flex}
-  .box{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:26px;max-height:90vh;overflow:auto}
-  .box h2{margin-bottom:6px}.x{float:right;font-size:26px;cursor:pointer;color:var(--grey);line-height:1}
-  .tier{border:2px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
-  .tier.best{border-color:var(--gold);background:var(--feat)}
-  .tier h3{font-size:18px;color:var(--navy);display:flex;justify-content:space-between}.tier .price{color:var(--gold);font-weight:800}
-  .tier ul{margin:8px 0 0 18px;font-size:15px;color:var(--grey)}
-  .field{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;font-size:16px;margin-top:10px}
-  .none{text-align:center;color:var(--grey);padding:40px;font-size:17px}
-  footer{background:var(--navy);color:#a9c6d3;padding:22px 0;font-size:14px;margin-top:20px}footer b{color:#fff}
-  .demoNote{background:#FFF1CF;color:#7a5b00;font-size:13px;text-align:center;padding:7px}
-  @media(max-width:760px){.grid,.ev{grid-template-columns:1fr}.hero h1{font-size:24px}}
-
-  .buzz{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .bz{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:13px}
-  .bz .dt{color:var(--grey);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
-  .bz a{font-weight:700;font-size:15px;display:block;margin-top:3px;color:var(--ink)}
-  .bz a:hover{color:var(--teal)}
-  @media(max-width:760px){.buzz{grid-template-columns:1fr}}
-
-  .ups{display:flex;flex-direction:column;gap:8px}
-  .up{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
-  .up .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;white-space:nowrap;text-transform:uppercase;letter-spacing:.3px}
-  .t-open{background:#E4F4E6;color:#1d6322}.t-close{background:#FBE6E6;color:#9b2222}.t-fix{background:#EAE3F7;color:#5b3aa6}.t-news{background:#E7F0FF;color:#13408f}
-  .up a{font-weight:700;font-size:15px;color:var(--ink)}.up a:hover{color:var(--teal)}
-
-  /* Ask Susan — prominent band */
-  .ask-band{background:linear-gradient(135deg,#E9BC44 0%,#C9971C 55%,#B5851A 100%);padding:30px 0;border-top:3px solid #fff3d6;box-shadow:0 8px 24px rgba(11,61,92,.20);position:relative;z-index:5}
-  .ask-band-in{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
-  .ask-band-left{display:flex;gap:20px;align-items:center}
-  .ask-band-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 5px 16px rgba(11,61,92,.30);flex-shrink:0}
-  .ask-kicker{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:9px}
-  .ask-band-h{font-size:44px;line-height:1;color:var(--navy);margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
-  .ask-band-sub{color:#3d2e00;font-size:18px;line-height:1.4;margin:0;max-width:430px;font-weight:600}
-  .ask-band-form{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 14px rgba(11,61,92,.12)}
-  .ask-band-row{display:flex;gap:10px;flex-wrap:wrap}
-  .ask-band-form input[type=text],.ask-band-form input[type=email]{flex:1;min-width:160px;padding:13px 14px;border:1px solid #e0c47a;border-radius:10px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
-  .ask-band-form textarea{width:100%;padding:13px 14px;border:1px solid #e0c47a;border-radius:10px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;resize:vertical}
-  .ask-band-form input:focus,.ask-band-form textarea:focus{outline:none;border-color:var(--navy)}
-  .ask-band-btn{align-self:stretch;background:var(--navy);color:#fff;border:none;font-weight:800;font-size:18px;padding:15px 22px;border-radius:10px;cursor:pointer;letter-spacing:.3px;transition:.15s}
-  .ask-band-btn:hover{background:#0a3450;transform:translateY(-1px);box-shadow:0 6px 18px rgba(11,61,92,.3)}
-  .ask-hp{position:absolute!important;left:-9999px;top:-9999px}
-  .ask-band-thanks{background:#fff;border-radius:12px;padding:18px 20px;color:var(--navy);font-size:17px;line-height:1.5;font-weight:600;box-shadow:0 4px 14px rgba(11,61,92,.12)}
-  @media(max-width:760px){.ask-band-in{grid-template-columns:1fr;gap:18px}.ask-band-h{font-size:32px}.ask-band-photo{width:84px;height:84px}}
-</style>
-
-<style id="sub-css">
-.sub-btn{display:inline-flex;align-items:center;gap:6px;background:#C9971C;color:#3a2c00!important;border:none;font:inherit;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px;cursor:pointer;text-decoration:none!important;white-space:nowrap;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.nav .sub-btn{margin-left:16px}
-.sub-btn:hover{filter:brightness(1.06)}
-.sub-panel{background:#fff;border-bottom:3px solid #C9971C;box-shadow:0 6px 18px rgba(11,61,92,.12);position:relative;z-index:40}
-.sub-panel[hidden]{display:none}
-.sub-in{max-width:760px;margin:0 auto;padding:18px}
-.sub-in h3{font-size:20px;color:#0B3D5C;margin:0 0 4px}
-.sub-in p{color:#566573;font-size:15px;margin:0 0 12px}
-.sub-form{display:flex;gap:10px;flex-wrap:wrap}
-.sub-form input[type=text],.sub-form input[type=email]{flex:1;min-width:160px;padding:12px 13px;border:1.5px solid #D9E2E7;border-radius:10px;font-size:16px;font-family:inherit;color:#1B2631;background:#fff}
-.sub-form input:focus{outline:none;border-color:#C9971C}
-.sub-form button{background:#0B3D5C;color:#fff;border:none;font-weight:800;font-size:16px;padding:12px 20px;border-radius:10px;cursor:pointer}
-.sub-hp{position:absolute!important;left:-9999px;top:-9999px}
-.sub-x{float:right;background:none;border:none;font-size:24px;line-height:1;color:#566573;cursor:pointer}
-.sub-thanks{color:#0B3D5C;font-weight:700;font-size:17px;padding:6px 0}
-.sub-err{color:#9b2222;font-size:14px;margin-top:6px}
-</style>
+<title>Find Trusted Local Pros in The Villages, FL | The Villages Catalogue</title>
+<meta name="description" content="A local directory of trusted home services, health care, golf cart and pet pros in The Villages, Florida. Call direct, ask for help with a job, or ask Susan who to call.">
+<link rel="canonical" href="https://thevillagescatalogue.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0F2F33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Villages Catalogue">
+<meta property="og:title" content="Find Trusted Local Pros in The Villages, FL | The Villages Catalogue">
+<meta property="og:description" content="A local directory of trusted home services, health care, golf cart and pet pros in The Villages, Florida. Call direct, ask for help with a job, or ask Susan who to call.">
+<meta property="og:url" content="https://thevillagescatalogue.com/">
+<meta property="og:image" content="https://thevillagescatalogue.com/photo-lake-sumter-landing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=20261217">
+<link rel="preload" as="image" href="/photo-lake-sumter-landing.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/", "email": "creative@1920studios.com", "areaServed": {"@type": "Place", "name": "The Villages, Florida"}, "parentOrganization": {"@type": "Organization", "name": "1920 Studios", "url": "https://1920studios.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find a reliable contractor in The Villages?", "acceptedAnswer": {"@type": "Answer", "text": "Browse the directory by category, read each listing, and call the business directly. Many listings show the business’s state license number. You can check any Florida contractor license at myfloridalicense.com before you hire."}}, {"@type": "Question", "name": "Can you help me find someone for a job?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the Get help with a job form. Tell us the category and what you need, and we will reply with local pros to call. There is no charge to you."}}, {"@type": "Question", "name": "I just moved to The Villages. Who should I call first?", "acceptedAnswer": {"@type": "Answer", "text": "New residents often start with a golf cart dealer, an insurance agent, a primary care practice and, for seasonal residents, a home watch service. All of those categories are in the directory."}}, {"@type": "Question", "name": "Are the businesses in this directory paid ads?", "acceptedAnswer": {"@type": "Answer", "text": "Every local business can have a free listing. Paid placements are always labeled: Pro listings, and Category Sponsors shown at the top of their category."}}, {"@type": "Question", "name": "Who is Susan Whitfield?", "acceptedAnswer": {"@type": "Answer", "text": "Susan is a fictional Villages insider created by Eddie Allen Jr. of 1920 Studios. Her posts are written with AI and her photo is AI generated. The businesses and links she shares are real."}}, {"@type": "Question", "name": "How do I list my business?", "acceptedAnswer": {"@type": "Answer", "text": "A basic listing is free. Pro is $29 a month and a Category Sponsor spot is $150 to $300 a month depending on the category. Use the form in the For businesses section."}}]}</script>
 </head>
-<body>
-
-
-<header><div class="wrap top">
-  <div><div class="logo">The Villages <span>Catalogue</span></div>
-  <div class="tagline">The directory for everything else in The Villages.</div></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-  <a href='https://thevillagesfood.com' style='color:#fff;background:rgba(255,255,255,.18);padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none'>🍽 Food &amp; Dining</a>
-  <a href='/blog' style='color:#fff;background:rgba(255,255,255,.18);padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none'>📝 Blog</a><button type="button" class="sub-btn" onclick="subToggle()" aria-controls="subscribe">&#9993; Subscribe</button>
+<body class="cat">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="The Villages Catalogue home"><b>The Villages <em>Catalogue</em></b><small>Trusted local pros</small></a>
+    <nav class="nav" aria-label="Main"><a href="#directory">Find a pro</a><a href="#quotes" class="hide-m">Get quotes</a><a href="#susan" class="hide-m">Ask Susan</a><a href="/blog.html">The Weekly</a><a href="#for-business" class="hide-m">For businesses</a><button class="btn btn-accent" type="button" onclick="subToggle()">Subscribe</button></nav>
   </div>
-</div></header>
+  <nav class="mnav" aria-label="Sections"><a href="#directory">Find a pro</a><a href="#quotes">Get quotes</a><a href="#susan">Ask Susan</a><a href="/blog.html">The Weekly</a><a href="#for-business">For businesses</a></nav>
+</header>
 <div class="sub-panel" id="subscribe" hidden>
   <div class="sub-in">
-    <button type="button" class="sub-x" aria-label="Close" onclick="subToggle(false)">&times;</button>
-    <h3>Get the Catalogue Weekly</h3>
-    <p>New local businesses, events, and new-resident tips from Susan. Free. Just your email, and a first name if you like.</p>
+    <button class="sub-x" type="button" aria-label="Close" onclick="subToggle(false)">&times;</button>
+    <h3>Get Catalogue Weekly</h3>
+    <p>New local pros, seasonal home tips and what’s happening around town. One email a week. Free.</p>
     <form name="catalogue-weekly" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" class="sub-form">
   <input type="hidden" name="form-name" value="catalogue-weekly">
   <input type="hidden" name="source" value="header">
@@ -143,302 +46,1098 @@
 </form>
   </div>
 </div>
-
-<div class="hero"><div class="wrap">
-  <h1>Who do I call for that? Find a trusted local pro in seconds.</h1>
-  <p>Golf-cart repair, handymen, healthcare, contractors, lawn &amp; pool, clubs, classes and the community events calendar — every local business that isn't a restaurant, vetted and in one place.</p>
-  <div class="search"><input id="q" type="text" placeholder="Search a service or business… (e.g. golf cart, AC, handyman)" oninput="render()">
-  <button onclick="render()">Search</button></div>
-</div></div>
-
-
-<section class="ask-band" id="ask-susan">
-  <div class="wrap ask-band-in">
-    <div class="ask-band-left">
-      <img src="susan-ask.jpg" alt="Susan, your Villages insider" class="ask-band-photo">
-      <div>
-        <span class="ask-kicker">Your Villages insider &mdash; on call</span>
-        <h2 class="ask-band-h">Ask Susan</h2>
-        <p class="ask-band-sub">Who do you call for that? Ask me &mdash; after twelve years here, I&rsquo;ve got a name and a number for just about everything.</p>
-      </div>
-    </div>
-    <form name="ask-susan" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="ask-band-form" id="askSusanForm" action="/">
-      <input type="hidden" name="form-name" value="ask-susan">
-      <p class="ask-hp"><label>Leave this empty if you're human: <input name="bot-field"></label></p>
-      <div class="ask-band-row">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="your@email.com" required>
-      </div>
-      <textarea name="question" rows="2" placeholder="Honest A/C guy, a good handyman, which club actually welcomes newcomers? Ask away…" required></textarea>
-      <button type="submit" class="ask-band-btn">Ask Susan &rarr;</button>
+<main id="main">
+<section class="hero">
+  <img class="bg" src="/photo-lake-sumter-landing.jpg" alt="Lake Sumter Landing in The Villages, Florida" width="1600" height="1200" fetchpriority="high">
+  <div class="wrap">
+    <span class="eyebrow">The Villages, Florida local directory</span>
+    <h1>Who do I call <em>for that?</em></h1>
+    <p>Trusted local pros for your home, your health, your golf cart and your pets. Call direct, or tell us the job and we’ll help.</p>
+    <form class="search" role="search" onsubmit="event.preventDefault();go('#directory')">
+      <label for="q" class="skip">Search local businesses</label>
+      <input id="q" type="search" placeholder="Try A/C repair, handyman or golf cart" autocomplete="off">
+      <button class="btn btn-accent" type="submit">Find a pro</button>
     </form>
-    <div class="ask-band-thanks" id="askSusanThanks" style="display:none">
-      <strong>Thanks, neighbor!</strong> Susan got your question and she'll get back to you. Now go enjoy yourself. &mdash; S.
+    <div class="quick" aria-label="Popular categories">
+      <button type="button" data-c="HVAC / AC">A/C and heating</button><button type="button" data-c="Plumbing">Plumbing</button>
+      <button type="button" data-c="Golf Carts">Golf carts</button><button type="button" data-c="Home Watch">Home watch</button>
+      <button type="button" data-c="Lawn & Landscaping">Lawn care</button><button type="button" data-c="Healthcare">Healthcare</button>
+    </div>
+  </div>
+  <div class="credit">Lake Sumter Landing by Ebyabe, CC BY 2.5</div>
+</section>
+
+<section class="paths" aria-label="Start here">
+  <div class="wrap paths-grid">
+    <a class="path" href="#directory"><span class="ic" aria-hidden="true">📞</span><span class="who">Need a pro</span><h3>Find who to call</h3><p>Browse 45 categories of local businesses.</p><span class="go">Open the directory</span></a>
+    <a class="path" href="#quotes"><span class="ic" aria-hidden="true">📝</span><span class="who">Have a job</span><h3>Get help with it</h3><p>Tell us what you need and we’ll point you to local pros.</p><span class="go">Describe the job</span></a>
+    <a class="path" href="#new-here"><span class="ic" aria-hidden="true">🏡</span><span class="who">New to The Villages</span><h3>Settle in fast</h3><p>The first calls most new neighbors make.</p><span class="go">Start here</span></a>
+    <a class="path" href="#for-business"><span class="ic" aria-hidden="true">⭐</span><span class="who">Run a business</span><h3>Get listed or sponsor</h3><p>Free listings, plus sponsor spots by category.</p><span class="go">For businesses</span></a>
+  </div>
+</section>
+
+<section class="sec" id="directory" aria-labelledby="d-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">The directory</span><h2 id="d-h" style="margin-top:8px">Local pros in The Villages</h2>
+      <p>Real local businesses with direct phone numbers. Always confirm licenses and get a written estimate.</p></div></div>
+  </div>
+  <div class="filters"><div class="wrap"><div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+    <div class="frow" style="margin-top:8px"><span class="count" id="count" aria-live="polite" style="margin-left:0"></span></div></div></div>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="none" id="none" hidden>No matches yet. <a href="#quotes">Tell us the job</a> and we’ll help you find someone.</div>
+    <div class="more"><button class="btn btn-ghost" id="moreBtn" type="button">Show all businesses</button></div>
+  </div>
+</section>
+
+<section class="sec band" id="quotes" aria-labelledby="q-h">
+  <div class="wrap biz">
+    <div class="reveal">
+      <span class="eyebrow">Get help with a job</span>
+      <h2 id="q-h" style="margin:10px 0 14px">Tell us the job. We’ll point you to the right people.</h2>
+      <p class="lead">A leaky faucet, a tired lawn, a cart that won’t charge. Send a few details and we’ll reply with local pros to call. Free for residents.</p>
+      <ul style="margin:22px 0 0 22px;color:var(--muted)"><li>Takes about a minute</li><li>We only use your details to reply to you</li><li>Prefer to call? Every listing has a direct phone number</li></ul>
+    </div>
+    <div class="formcard reveal">
+      <form name="quote-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" class="nf" data-thanks="quoteThanks">
+        <input type="hidden" name="form-name" value="quote-request">
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="g">
+          <div class="full"><label class="f" for="qr-cat">What kind of help?</label><select id="qr-cat" name="category"><option>Golf Carts</option><option>HVAC / AC</option><option>Real Estate</option><option>Healthcare</option><option>Lawn & Landscaping</option><option>Pest Control</option><option>Plumbing</option><option>Electricians</option><option>Pet Services</option><option>Home / Handyman</option><option>Cleaning</option><option>Moving</option><option>Auto</option><option>Legal / Estate</option><option>Roofing</option><option>Painting</option><option>Pools & Patios</option><option>Insurance</option><option>Computer / Tech</option><option>Garage Doors</option><option>Home Watch</option><option>Pressure Washing</option><option>Windows & Sunrooms</option><option>Flooring</option><option>Water Treatment</option><option>Blinds & Shutters</option><option>Tree Service</option><option>Appliance Repair</option><option>Locksmith</option><option>Gutters</option><option>Landscape Curbing</option><option>Storage</option><option>Screen Enclosures</option><option>Irrigation</option><option>Concrete Coatings</option><option>Hearing Care</option><option>Financial / Tax</option><option>Veterinary</option><option>Eye Care</option><option>Solar</option><option>Mobility / Medical</option><option>Window Cleaning</option><option>Mattress / Furniture</option><option>Window Tinting</option><option>Pet Waste Removal</option><option>Something else</option></select></div>
+          <div class="full"><label class="f" for="qr-job">What do you need done?</label><textarea id="qr-job" name="job" rows="3" required placeholder="For example: A/C is blowing warm air, would like someone this week."></textarea></div>
+          <div><label class="f" for="qr-name">Your name</label><input id="qr-name" name="name" required autocomplete="name"></div>
+          <div><label class="f" for="qr-contact">Phone or email</label><input id="qr-contact" name="contact" required autocomplete="email"></div>
+          <div class="full"><label class="f" for="qr-area">Your village or area (optional)</label><input id="qr-area" name="area"></div>
+        </div>
+        <button class="btn btn-accent" type="submit">Send my request</button>
+      </form>
+      <div id="quoteThanks" class="thanks" tabindex="-1" hidden>Thank you! We have your request and will be in touch soon.</div>
     </div>
   </div>
 </section>
-<script>
-(function(){
-  var f=document.getElementById('askSusanForm');
-  if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var body=new URLSearchParams(new FormData(f)).toString();
-    var done=function(){f.style.display='none';document.getElementById('askSusanThanks').style.display='block';};
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(done).catch(done);
-  });
-})();
-</script>
 
-<div class="cats"><div class="wrap catrow" id="chips"></div></div>
-
-<section><div class="wrap">
-  <h2>Need a few quotes fast?</h2>
-  <div class="sub">Tell us what you need and we'll point you to a trusted local business in that category.</div>
-  <div class="promo">
-    <div><h2>Get 3 quotes — free</h2><p>Describe the job once. Up to 3 participating Villages pros respond. You pick. They pay us per lead — you pay nothing.</p></div>
-    <button class="btn" onclick="openLead()">Request quotes →</button>
+<section class="sec dark" id="new-here" aria-labelledby="nh-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">New to The Villages</span><h2 id="nh-h" style="margin-top:8px">Your first calls, sorted.</h2>
+      <p>Most new neighbors set up the same few things in their first weeks. Tap one to see local options.</p></div></div>
+    <div class="tiles">
+      <a class="tile" href="#directory" data-c="Golf Carts"><img src="/photo-golf-carts.jpg" alt="Golf carts parked at Lake Sumter Landing in The Villages" loading="lazy"><div class="in"><h3>Golf carts</h3><p>Sales, service, batteries and rentals.</p><span class="go">See golf cart pros</span></div></a>
+      <a class="tile" href="#directory" data-c="Home Watch"><img src="/photo-spanish-springs-day.jpg" alt="Spanish Springs Town Square in The Villages" loading="lazy"><div class="in"><h3>Home watch</h3><p>Peace of mind while you’re up north.</p><span class="go">See home watch services</span></div></a>
+      <a class="tile" href="#directory" data-c="Healthcare"><img src="/photo-polo-stadium.jpg" alt="The Villages Polo Stadium" loading="lazy"><div class="in"><h3>Doctors and dentists</h3><p>Primary care, dental, eye and hearing care.</p><span class="go">See healthcare</span></div></a>
+    </div>
+    <h3 style="margin:48px 0 6px">This week around town</h3>
+    <div class="facts" id="ev"></div>
   </div>
-</div></section>
+</section>
 
-<section style="padding-top:4px"><div class="wrap">
-  <h2>Local Businesses &amp; Services</h2>
-  <div class="sub">Category sponsors appear first. Verified = claimed &amp; confirmed by the owner.</div>
-  <div class="grid" id="grid"></div>
-  <div class="none" id="none" style="display:none">Nothing matches. Clear the filter or search again.</div>
-</div></section>
+<section class="sec band" id="susan" aria-labelledby="susan-h">
+  <div class="wrap susan">
+    <div class="susan-photo reveal">
+      <img src="/susan-portrait.jpg" width="900" height="1125" loading="lazy" alt="AI generated portrait of Susan Whitfield, the fictional Villages insider who writes this guide">
+      <div class="sig"><b>Susan Whitfield</b><span>Your Villages insider</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Meet your guide</span>
+      <h2 id="susan-h" style="margin:10px 0 14px">Not sure who to call? Ask Susan.</h2>
+      <p class="lead">Moving in, fixing up or just settling in, I can point you in the right direction. Send a question and the best ones get answered in the Weekly.</p>
+      <p class="disclose">Susan is a fictional character created by Eddie Allen Jr. of 1920 Studios. Picture a retired principal who traded Ohio winters for golf carts, pickleball and happy hours. Her words are written with AI and her photo is AI generated. The places she recommends are real.</p>
+      <div class="ask-card">
+        <form name="ask-susan" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" id="askSusanForm" class="nf" data-thanks="askSusanThanks">
+          <input type="hidden" name="form-name" value="ask-susan">
+          <p class="hp"><label>Leave this empty if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="row">
+            <div><label class="f" for="as-name">Your name</label><input id="as-name" type="text" name="name" required autocomplete="name"></div>
+            <div><label class="f" for="as-email">Email</label><input id="as-email" type="email" name="email" required autocomplete="email"></div>
+          </div>
+          <label class="f" for="as-q">Your question</label>
+          <textarea id="as-q" name="question" rows="3" placeholder="An honest A/C company, a good handyman, which club welcomes newcomers? Ask away." required></textarea>
+          <button class="btn btn-deep" type="submit">Send my question to Susan</button>
+        </form>
+        <div id="askSusanThanks" class="thanks" tabindex="-1" hidden>Got it, thank you! Watch for your answer in the Weekly. Susan</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section><div class="wrap">
-  <h2>This Week in The Villages</h2>
-  <div class="sub">Clubs, classes, recreation &amp; events. Auto-pulled from public calendars.</div>
-  <div class="ev" id="ev"></div>
-</div></section>
+<section class="sec" id="weekly" aria-labelledby="w-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">The Villages Weekly</span><h2 id="w-h" style="margin-top:8px">Fresh from Susan</h2><p>What’s new around town, every week.</p></div>
+      <a class="btn btn-ghost" href="/blog.html">Read every post</a></div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
 
-<section style="padding-top:4px"><div class="wrap">
-  <h2>📰 Villages Buzz — local headlines</h2>
-  <div class="sub">Fresh from local news. Auto-pulled (RSS) and linked back to the source.</div>
-  <div class="buzz" id="buzz"></div>
-</div></section>
+<section class="sec band" id="news" aria-labelledby="n-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">Around town</span><h2 id="n-h" style="margin-top:8px">Good to know</h2></div></div>
+    <div class="news2"><div class="list" id="buzz"></div><div class="list" id="ups"></div></div>
+  </div>
+</section>
 
-<section style="padding-top:4px"><div class="wrap promo">
-  <div><h2>Run a business here? Own your category.</h2><p>Claim your listing free — or become the exclusive sponsor of your category (e.g. "Golf Cart Repair") and get every lead in it.</p></div>
-  <button class="btn" onclick="openClaim()">Claim / Sponsor →</button>
-</div></section>
+<section class="sec dark" id="for-business" aria-labelledby="b-h">
+  <div class="wrap biz">
+    <div class="reveal">
+      <span class="eyebrow">For local businesses</span>
+      <h2 id="b-h" style="margin:10px 0 14px">Be the name neighbors call.</h2>
+      <p>Residents use this directory when they need someone they can trust. Start with a free listing, or own your category as its sponsor.</p>
+      <div class="tiers">
+        <div class="tierc"><h3>Free listing <span>$0</span></h3><ul><li>Name, category, phone and description</li><li>Send updates any time</li></ul></div>
+        <div class="tierc"><h3>Pro <span>$29 a month</span></h3><ul><li>Placed above free listings</li><li>Pro badge and fuller profile</li></ul></div>
+        <div class="tierc best"><h3>Category Sponsor <span>$150 to $300 a month</span></h3><ul><li>Top spot in your category, clearly labeled</li><li>One sponsor per category</li></ul></div>
+      </div>
+    </div>
+    <div class="formcard reveal">
+      <h3>List or sponsor</h3>
+      <p class="small">Tell us about your business. We’ll reply by email.</p>
+      <form name="listing-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" class="nf" data-thanks="listThanks">
+        <input type="hidden" name="form-name" value="listing-request">
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="g">
+          <div class="full"><label class="f" for="l-biz">Business name</label><input id="l-biz" name="business" required autocomplete="organization"></div>
+          <div><label class="f" for="l-name">Your name</label><input id="l-name" name="name" required autocomplete="name"></div>
+          <div><label class="f" for="l-email">Email</label><input id="l-email" type="email" name="email" required autocomplete="email"></div>
+          <div><label class="f" for="l-phone">Phone (optional)</label><input id="l-phone" type="tel" name="phone" autocomplete="tel"></div>
+          <div><label class="f" for="l-int">I’m interested in</label><select id="l-int" name="interest"><option>Free listing</option><option>Pro, $29 a month</option><option>Category Sponsor</option><option>Fixing my listing</option></select></div>
+          <div class="full"><label class="f" for="l-cat">Category (optional)</label><input id="l-cat" name="category"></div>
+        </div>
+        <button class="btn btn-accent" type="submit">Send</button>
+      </form>
+      <div id="listThanks" class="thanks" tabindex="-1" hidden>Thanks! We have your details and will be in touch by email.</div>
+    </div>
+  </div>
+</section>
 
-<section style="padding-top:4px"><div class="wrap news">
-  <h2>📬 The Catalogue Weekly</h2>
-  <p class="sub" style="margin-bottom:0">Get on the list for new local businesses, events, and new-resident tips. Free.</p>
-  <form name="catalogue-weekly" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" class="sub-form">
+<section class="sec" id="faq" aria-labelledby="f-h">
+  <div class="wrap">
+    <span class="eyebrow">Good questions</span><h2 id="f-h" style="margin:8px 0 24px">Finding help in The Villages, answered</h2>
+    <div class="faq"><details><summary>How do I find a reliable contractor in The Villages?</summary><p>Browse the directory by category, read each listing, and call the business directly. Many listings show the business’s state license number. You can check any Florida contractor license at myfloridalicense.com before you hire.</p></details>
+<details><summary>Can you help me find someone for a job?</summary><p>Yes. Use the Get help with a job form. Tell us the category and what you need, and we will reply with local pros to call. There is no charge to you.</p></details>
+<details><summary>I just moved to The Villages. Who should I call first?</summary><p>New residents often start with a golf cart dealer, an insurance agent, a primary care practice and, for seasonal residents, a home watch service. All of those categories are in the directory.</p></details>
+<details><summary>Are the businesses in this directory paid ads?</summary><p>Every local business can have a free listing. Paid placements are always labeled: Pro listings, and Category Sponsors shown at the top of their category.</p></details>
+<details><summary>Who is Susan Whitfield?</summary><p>Susan is a fictional Villages insider created by Eddie Allen Jr. of 1920 Studios. Her posts are written with AI and her photo is AI generated. The businesses and links she shares are real.</p></details>
+<details><summary>How do I list my business?</summary><p>A basic listing is free. Pro is $29 a month and a Category Sponsor spot is $150 to $300 a month depending on the category. Use the form in the For businesses section.</p></details></div>
+  </div>
+</section>
+
+<section class="sec" id="newsletter" style="padding-top:0">
+  <div class="wrap">
+    <div class="letter reveal">
+      <div><span class="eyebrow">Free every week</span><h2 style="margin-top:10px">Your home, handled.</h2><p class="lead" style="margin-top:12px">Get Catalogue Weekly: new local pros, seasonal home tips and what’s happening around town. One friendly email a week.</p></div>
+      <div><form name="catalogue-weekly" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" class="sub-form">
   <input type="hidden" name="form-name" value="catalogue-weekly">
   <input type="hidden" name="source" value="footer">
   <p class="sub-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <input type="text" name="name" placeholder="First name (optional)" autocomplete="given-name" aria-label="First name (optional)">
   <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address">
-  <button type="submit">Subscribe</button>
-</form>
-</div></section>
-
-
-<section style="padding-top:4px"><div class="wrap">
-  <h2>📣 Updates — openings, closings &amp; corrections</h2>
-  <div class="sub">What changed this week. We post closings and fix our mistakes here too.</div>
-  <div class="ups" id="ups"></div>
-</div></section>
-
-<section style="padding-top:4px">
-  <div class="wrap">
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap">
-      <img src="susan.jpg" alt="Susan, your Villages insider" width="150" height="150" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);flex-shrink:0;box-shadow:0 4px 14px rgba(11,61,92,.18)">
-      <div style="flex:1;min-width:250px">
-        <h2 style="margin-bottom:6px">Meet Susan &mdash; your Villages insider</h2>
-        <p style="color:var(--grey);font-size:16px;line-height:1.6;margin:0">Hi, I'm Susan, a fictional Villages insider created by Eddie Allen Jr. of 1920 Studios and written with AI. Picture a retired principal who swapped Ohio winters for golf carts, pickleball, and happy hours in The Villages. I've spent years getting to know every square, patio, and live-music night worth your time, and I'm the voice of this site and its weekly blog. When you want to know what's actually good &mdash; or who to call &mdash; I'm your neighbor.</p>
-      </div>
+  <button type="submit">Sign me up</button>
+</form><p class="small" style="margin-top:10px">No spam. Unsubscribe any time.</p></div>
     </div>
   </div>
 </section>
-
-<footer><div class="wrap">
-  <b>The Villages Catalogue</b> — a Needed · Usable · Income-generating local asset.<br>
-  Listings are researched from public sources and updated over time. Details change, so always call ahead. Susan is a fictional character written with AI by 1920 Studios.
-</div></footer>
-
-<!-- claim modal -->
-<div class="modal" id="claim"><div class="box">
-  <span class="x" onclick="close_('claim')">×</span>
-  <h2>Claim or sponsor your listing</h2>
-  <div class="sub">Self-serve via Stripe in the live version.</div>
-  <div class="tier"><h3>Free <span class="price">$0</span></h3><ul><li>Basic listing: name, category, phone, map</li></ul></div>
-  <div class="tier"><h3>Pro <span class="price">$29/mo</span></h3><ul><li>Photos, website, hours, "Verified" badge</li><li>Show up higher in your category</li></ul></div>
-  <div class="tier best"><h3>Category Sponsor <span class="price">$150–$300/mo</span></h3><ul><li>Exclusive — you own the category (e.g. Golf Cart Repair)</li><li>Top placement + every lead-gen request in it</li><li>Logo in the Catalogue Weekly</li></ul></div>
-  <button class="btn" style="margin-top:16px;width:100%" onclick="alert('Sponsorships open soon. To claim or sponsor your listing now, email creative@1920studios.com.')">Continue →</button>
-</div></div>
-
-<!-- lead modal -->
-<div class="modal" id="leadm"><div class="box">
-  <span class="x" onclick="close_('leadm')">×</span>
-  <h2>Get 3 quotes — free</h2>
-  <div class="sub">We route this to vetted pros. They pay per lead; you pay nothing.</div>
-  <select class="field" id="lcat"></select>
-  <input class="field" id="lname" placeholder="Your name">
-  <input class="field" id="ltel" placeholder="Phone or email">
-  <textarea class="field" id="ldesc" rows="3" placeholder="Briefly, what do you need?"></textarea>
-  <button class="btn" style="margin-top:14px;width:100%" onclick="sendLead()">Send my request →</button>
-</div></div>
+</main>
+<footer class="site-f">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>The Villages Catalogue</h4>
+        <p>An independent local guide made in Central Florida by Eddie Allen Jr. of <a href="https://1920studios.com/" target="_blank" rel="noopener">1920 Studios</a>. Not affiliated with The Villages developer. Always call ahead to confirm hours and details.</p>
+        <p style="margin-top:12px">Sister site: <a href="https://thevillagesfood.com/">The Villages Food</a>, where to eat tonight.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="/#directory">All local pros</a></li><li><a href="/#quotes">Get help with a job</a></li>
+<li><a href="/#new-here">New to The Villages</a></li><li><a href="/blog.html">The Villages Weekly</a></li></ul></div>
+      <div><h4>For businesses</h4><ul><li><a href="/#for-business">List your business</a></li><li><a href="/#for-business">Sponsor a category</a></li><li><a href="/#faq">Questions</a></li><li><a href="mailto:creative@1920studios.com">creative@1920studios.com</a></li></ul></div>
+    </div>
+    <div class="fine">Susan Whitfield is a fictional Villages insider created by Eddie Allen Jr. of 1920 Studios. Her posts are written with AI and her photo is AI generated. Photos: Lake Sumter Landing by Ebyabe, <a href="https://creativecommons.org/licenses/by/2.5/" rel="noopener license" target="_blank">CC BY 2.5</a>; golf carts and Spanish Springs by Tetraeder, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license" target="_blank">CC BY-SA 4.0</a>; Polo Stadium by Whoisjohngalt, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, all via <a href="https://commons.wikimedia.org/wiki/Category:The_Villages,_Florida" rel="noopener" target="_blank">Wikimedia Commons</a>. &copy; 2026 The Villages Catalogue.</div>
+  </div>
+</footer>
 
 <script>
-const CATS=["Golf Carts","HVAC / AC","Real Estate","Healthcare","Lawn & Landscaping","Pest Control","Plumbing","Electricians","Pet Services","Home / Handyman","Cleaning","Moving","Auto","Legal / Estate","Roofing","Painting","Pools & Patios","Insurance","Computer / Tech","Garage Doors","Home Watch","Pressure Washing","Windows & Sunrooms","Flooring","Water Treatment","Blinds & Shutters","Tree Service","Appliance Repair","Locksmith","Gutters","Landscape Curbing","Storage","Screen Enclosures","Irrigation","Concrete Coatings","Hearing Care","Financial / Tax","Veterinary","Eye Care","Solar","Mobility / Medical","Window Cleaning","Mattress / Furniture","Window Tinting","Pet Waste Removal"];
-const B=[{n:"PC Wizards",c:"Computer / Tech",r:0,v:false,tier:"free",tel:"(352) 350-0610",note:"Mobile PC and Mac repair serving The Villages, Lady Lake and Leesburg. On-site, remote and pickup/drop-off service; virus removal, hardware repair, data recovery, Wi-Fi setup. No storefront. Mon-Fri 10am-5pm."},{n:"Southern Oaks Home Watch",c:"Home Watch",r:0,v:false,tier:"free",tel:"(352) 750-9442",note:"Owner-operated home watch based in The Villages. Weekly or bi-weekly interior and exterior inspections, leak and pest checks, A/C and breaker checks, written checklist reports, plus owner arrival prep and closing service."},{n:"Floor Coverings International of The Villages",c:"Flooring",r:0,v:false,tier:"free",tel:"(352) 995-2482",note:"Mobile flooring showroom serving The Villages. In-home design consultation with carpet, tile, vinyl, laminate and hardwood samples, plus measurement and installation. Mon-Fri 8am-5pm."},{n:"Village Pet Villas",c:"Pet Services",r:0,v:false,tier:"free",tel:"(352) 750-3000",note:"Pet grooming for dogs and cats at 102 LaGrande Blvd, Lady Lake, affiliated with Village Veterinarian. Baths, haircuts, nail trims and styling. Mon-Sat 8am-4pm, closed Sunday."},{n:"McGuire Tree Service & Land Clearing",c:"Tree Service",r:0,v:false,tier:"free",tel:"(352) 397-8244",note:"Family-owned, fully insured tree company serving The Villages and Sumter County since 2016. Tree removal, trimming and palm pruning, stump grinding, brush and lot clearing. Mon-Fri 7am-6pm, Sat 8am-2pm, 24/7 storm response."},
- {n:"Miller & Sons Plumbing",c:"Plumbing",r:0,v:false,tier:"free",tel:"(352) 269-1952",note:"Small family-owned plumbing company (Lic. CFC1429711) with a Villages-area office at 4313 E CR 466, Oxford. Repairs, emergency service, remodels, new construction and water treatment. Military and senior discounts; free consultation."},
- {n:"Pest 911",c:"Pest Control",r:0,v:false,tier:"free",tel:"(352) 629-9111",note:"Family-owned pest control based at 12785 SE Hwy 42, Weirsdale, serving The Villages since 1985. Residential and commercial pest control, termite inspections and fumigation, WDO/real estate inspections, mosquito control and lawn fertilization. Call or text for a free quote."},
- {n:"Accurso Automobile Repair",c:"Auto",r:0,v:false,tier:"free",tel:"(352) 748-9004",note:"Locally owned NAPA AutoCare Center at 11615 CR 108, Oxford — just west of Walmart on CR 466. Owner Jason Accurso is an ASE Certified Master Technician. Diagnostics, brakes, A/C, engine and transmission work with a 12-month/12,000-mile NAPA warranty. Mon–Thu 8am–5pm, Fri 8am–noon."},
- {n:"Miss Kate's Bed & Biscuit",c:"Pet Services",r:0,v:false,tier:"free",tel:"(352) 575-2020",note:"Dog and cat boarding plus doggy daycare on 5 shaded acres at 751 NW 111th Lane, Oxford — about 6 miles from The Villages. Owners live on site, climate-controlled suites and live check-in cameras. Open 7 days, 7am–7pm; facility tours Sun–Wed by appointment."},
- {n:"Realty Executives in The Villages",c:"Real Estate",r:0,v:false,tier:"free",tel:"(352) 753-7500",note:"Independently owned full-service resale brokerage at Liberty Plaza, 11714 NE 62nd Terrace, Suite 300, The Villages. Buyer and seller representation, home valuations and listings across The Villages, Lady Lake and the surrounding area."},
- {n:"The Villages Golf Cars",c:"Golf Carts",r:0,v:false,tier:"free",tel:"(352) 753-6750",note:"The official dealer — sales, service, rentals & cart gas. Locations at Spanish Springs (352-750-3410), Lake Sumter Landing (352-753-6750), Brownwood (352-205-8909) and Eastport (352-751-3360). Open 7 days."},
- {n:"Battery Boys",c:"Golf Carts",r:0,v:false,tier:"free",tel:"(352) 643-1241",note:"Mobile golf cart batteries & repair — they come to your driveway. Authorized Trojan battery dealer. Mon–Fri 8am–5pm."},
- {n:"Munn's Sales & Service",c:"HVAC / AC",r:0,v:false,tier:"free",tel:"(352) 787-7741",note:"AC & heating repair, service and installation serving The Villages, Lady Lake, Wildwood and Leesburg. Mon–Fri 7:30am–8pm."},
- {n:"Properties of The Villages",c:"Real Estate",r:0,v:false,tier:"free",tel:"(352) 753-6655",note:"The official sales team for new homes and resales in The Villages. Sales & information centers open 7 days, 8am–6pm."},
- {n:"The Villages Health (CenterWell)",c:"Healthcare",r:0,v:false,tier:"free",tel:"(352) 674-1700",note:"Senior-focused primary care and specialty centers across The Villages, now part of CenterWell Senior Primary Care."},
- {n:"Massey Services",c:"Lawn & Landscaping",r:0,v:false,tier:"free",tel:"(352) 259-6991",note:"GreenUP lawn fertilization, weed control, aeration, irrigation maintenance and pest control. Local office at 606 Hoopfer Way, Lady Lake, serving The Villages since 1985. Free inspections."},
- {n:"Deans Services",c:"Pest Control",r:0,v:false,tier:"free",tel:"(352) 787-5300",note:"Family-owned pest control and lawn care based in Leesburg, serving The Villages area since 1980. Mon–Fri 8am–5pm."},
- {n:"Mike Scott Plumbing",c:"Plumbing",r:0,v:false,tier:"free",tel:"(866) 314-4443",note:"Plumbing, septic, irrigation and gas services across Sumter, Lake and Marion counties including The Villages. Open 24/7."},
- {n:"JJ Electricians",c:"Electricians",r:0,v:false,tier:"free",tel:"(352) 268-9707",note:"Locally owned, licensed & insured electricians (Lic. EC13011671) at 1080 Bichara Blvd, Lady Lake. Repairs, panel upgrades, rewiring, lighting. 24/7 emergency service."},
- {n:"Woof Gang Bakery & Grooming",c:"Pet Services",r:0,v:false,tier:"free",tel:"(352) 775-4654",note:"Pet grooming, gourmet treats and supplies at 3682 Meggison Rd in The Villages (Magnolia Plaza area). Open 7 days."},
- {n:"Mr. Handyman of The Villages",c:"Home / Handyman",r:0,v:false,tier:"free",tel:"(352) 877-2964",note:"Locally owned, licensed & insured handyman service — repairs, installations, drywall, tile and home maintenance. Part of the national Mr. Handyman network serving homeowners since 1996."},
- {n:"Molly Maid of The Villages",c:"Cleaning",r:0,v:false,tier:"free",tel:"(352) 702-4660",note:"Customized recurring and one-time house cleaning for The Villages area. Free estimates; part of the national Molly Maid network."},
- {n:"Village Mover",c:"Moving",r:0,v:false,tier:"free",tel:"(352) 751-2750",note:"Local and long-distance moving based at 611 N Dixie Ave, Fruitland Park, serving The Villages. BBB-listed. Mon & Fri 8am–6pm, Sat 8am–12:30pm."},
- {n:"Sumter Tire & Auto",c:"Auto",r:0,v:false,tier:"free",tel:"(352) 748-6556",note:"Second-generation family auto shop in Wildwood since 1986 — tires, oil changes, brakes, alignments and ASE-certified repair. Mon–Fri 8am–5pm, Sat 8am–noon."},
- {n:"BCN Law Firm (Boyette, Cummins & Nailos)",c:"Legal / Estate",r:0,v:false,tier:"free",tel:"(352) 775-4739",note:"Estate planning, wills, trusts and probate attorneys with an office at 8564 E CR 466, Suite 306, The Villages."},
- {n:"State Certified Roofing & Construction",c:"Roofing",r:0,v:false,tier:"free",tel:"(352) 696-8989",note:"Veteran-owned, dual-licensed roofer (Lic. CCC1334499 / CRC1335172) based in Belleview serving The Villages, Lady Lake and Wildwood. Roof repair, replacement, inspections, gutters and 24/7 storm response."},
- {n:"Don Ellis Painting & Pressure Cleaning",c:"Painting",r:0,v:false,tier:"free",tel:"(352) 259-0433",note:"Interior & exterior painting and pressure cleaning, established 1990. Based in Summerfield serving The Villages and central Florida. Senior discounts. Mon–Fri 9am–5pm."},
- {n:"T & D Patio & Pool",c:"Pools & Patios",r:0,v:false,tier:"free",tel:"(352) 391-1036",note:"Local pool and patio company at 2255 Parr Dr in The Villages — pool construction, cages/enclosures and patio furnishings. Builds many of the pools in The Villages."},
- {n:"The Villages Insurance Partners (The Baldwin Group)",c:"Insurance",r:0,v:false,tier:"free",tel:"(352) 751-6622",note:"Hometown independent agency — home, auto, golf cart and business insurance tailored to Villages residents. Now part of The Baldwin Group; same local advisors."},
- {n:"uBreakiFix by Asurion — The Villages",c:"Computer / Tech",r:0,v:false,tier:"free",tel:"(352) 775-3777",note:"Phone, computer, tablet and game-console repair at 3463 Wedgewood Lane. Free diagnostics, most repairs same day, 1-year warranty. Mon–Sat 10am–7pm, closed Sun."},
- {n:"Sunshine Air Conditioning",c:"HVAC / AC",r:0,v:false,tier:"free",tel:"(352) 353-7922",note:"Carrier Factory Authorized Dealer (Lic. CAC1821436) based in Belleview serving The Villages. AC/heating repair, installation, electrical and water heaters. 24/7 emergency response, free estimates, 100% satisfaction guarantee."},
- {n:"Duke's Garage Doors",c:"Garage Doors",r:0,v:false,tier:"free",tel:"(352) 205-4799",note:"Garage door repair, installation, openers and garage screens from the local office at 510 CR 466, Lady Lake. Serving Central Florida since 2002 (Lic. CBC1254791). Same-day service, no service-call charge, open 24 hours."},
- {n:"Village Home Watch & Services",c:"Home Watch",r:0,v:false,tier:"free",tel:"(352) 456-8587",note:"NHWA-accredited, veteran-owned home watch for seasonal residents and snowbirds — inspections, storm prep, keyholder and concierge services. Licensed, bonded & insured. Mon–Fri 8am–5pm."},
- {n:"Village Dental",c:"Healthcare",r:0,v:false,tier:"free",tel:"(352) 633-4145",note:"General and cosmetic dentistry with three offices in The Villages: Lagrande Blvd (352-633-4145), Burnsed Blvd (352-750-8070) and Fieldcrest Dr (352-205-7667). Mon–Fri 8am–4pm."},
- {n:"Sharp Lawn & Landscape",c:"Lawn & Landscaping",r:0,v:false,tier:"free",tel:"(352) 399-5877",note:"Lawn care, sod, irrigation, landscaping and pavers based at 3515 Wedgewood Ln in The Villages."},
- {n:"Sandpiper Softwash",c:"Pressure Washing",r:0,v:false,tier:"free",tel:"(352) 601-7650",note:"Soft washing and pressure washing serving The Villages — house washing, roof and gutter cleaning, driveway and pool cage cleaning, rust removal. 150+ Google reviews. Free estimates, open daily 7am–7pm."},
- {n:"White Aluminum & Windows",c:"Windows & Sunrooms",r:0,v:false,tier:"free",tel:"(352) 787-6783",note:"Sunrooms, screen rooms, pool enclosures, windows, doors and storm protection since 1955. Showroom at 2101 US Hwy 441, Leesburg, with a dedicated Villages team. Mon–Fri 8am–4pm, Sat 8am."},
- {n:"Great Lakes Carpet & Tile",c:"Flooring",r:0,v:false,tier:"free",tel:"(352) 689-0210",note:"Carpet, tile, wood and laminate flooring serving The Villages area since 1991. Showrooms in Wildwood (850 S Main St), Lady Lake, Leesburg and Clermont. BBB-listed."},
- {n:"Sunshine Water Systems",c:"Water Treatment",r:0,v:false,tier:"free",tel:"(352) 290-2945",note:"Locally owned water treatment — softeners, whole-home filtration, reverse osmosis, well systems and free water tests. 15 years serving The Villages area. Mon–Thu 8am–4:30pm, Fri 8am–4pm."},
- {n:"Shutters Or Blinds",c:"Blinds & Shutters",r:0,v:false,tier:"free",tel:"(352) 771-2093",note:"Family-owned blinds, shades and shutters company in The Villages with 20+ years' experience. Free consultation and estimates. Mon–Fri 9am–5pm."},
-{n:"MaidPro The Villages",c:"Cleaning",r:0,v:false,tier:"free",tel:"(352) 218-6939",note:"Locally owned and operated residential cleaning service based in Wildwood, serving The Villages, Lady Lake, Leesburg and Eustis. Weekly, bi-weekly and one-time cleanings using a 49-point checklist."},{n:"Movers & Shakers",c:"Moving",r:0,v:false,tier:"free",tel:"(352) 350-6916",note:"Local moving company at 8600B E CR 466 in The Villages. Open Mon-Fri 7:30am-5pm, Sat 8am-3pm, closed Sunday."},{n:"Millhorn Elder Law Planning Group",c:"Legal / Estate",r:0,v:false,tier:"free",tel:"(352) 753-9333",note:"Elder law and estate planning firm founded by Eric Millhorn. Villages office at 3251 Wedgewood Lane (golf cart accessible) plus a Wildwood office on US Hwy 301. Wills, trusts, probate and long-term care planning."},{n:"ACG South Insurance Agency",c:"Insurance",r:0,v:false,tier:"free",tel:"(352) 753-2500",note:"Independent insurance agency at 955 Bichara Blvd in The Villages. Home, auto and commercial coverage; appointed with Travelers."},{n:"Odd Job Handyman Services",c:"Home / Handyman",r:0,v:false,tier:"free",tel:"(352) 459-1158",note:"Handyman serving The Villages area with roughly 40 years of experience in painting, drywall and general home repairs."},{n:"Batterbee Roofing",c:"Roofing",r:0,v:false,tier:"free",tel:"(352) 748-6300",note:"Locally owned roofing and gutter contractor (Lic. CCC1326176) at 4049 NE 120th Xing, Oxford. Roof replacement, repair, inspections, seamless gutters, skylights and solar tubes. Owens Corning Platinum Preferred Contractor; phones answered 24/7."},{n:"Sun State Power",c:"Electricians",r:0,v:false,tier:"free",tel:"(352) 561-3621",note:"BBB-accredited licensed electrical contractor (Lic. EC13010382) based at 13520 SE 36th Ave, Summerfield. Panels, generators, EV chargers, lighting, surge protection and commercial work. Mon–Fri 7am–4pm; free estimates."},{n:"TriCounty Pool & Spa",c:"Pools & Patios",r:0,v:false,tier:"free",tel:"(352) 326-0600",note:"Locally owned pool contractor (Lic. CPC1457773) serving The Villages for over 14 years. Pool installation, weekly maintenance, repairs, liners and stain removal, plus a spa and pool-supply showroom. Free inspections and quotes."},{n:"The Garage Door Doctor",c:"Garage Doors",r:0,v:false,tier:"free",tel:"(352) 257-3321",note:"Family-owned garage door company based in Belleview with 30+ years of experience serving The Villages, Lady Lake, Summerfield and Ocala. Door and opener installation, spring, cable and roller repair, maintenance; emergency calls available."},{n:"Royal Décor Company",c:"Painting",r:0,v:false,tier:"free",tel:"(352) 552-8082",note:"Family-owned, licensed and insured painting contractor serving The Villages for over 40 years. Interior and exterior house painting, cabinet and furniture painting, faux finishes, epoxy and stained concrete floors, and pressure washing. Free estimates."},{n:"First Choice Windows",c:"Windows & Sunrooms",r:0,v:false,tier:"free",tel:"(352) 433-0343",note:"Family-owned window and door replacement company (Lic. CBC1267851) at 1510 SW 17th St, Ocala. Energy-efficient replacement windows, exterior doors, sunrooms and lanai conversions serving The Villages, Marion, Lake and Sumter counties. Mon-Fri 9am-5pm; free in-home estimates."},{n:"JT's Tree Removal",c:"Tree Service",r:0,v:false,tel:"(352) 504-1210",tier:"free",note:"Licensed and insured tree company in business since 2008 serving The Villages, Lady Lake, Leesburg and Lake County. Tree removal, trimming, stump grinding and storm hazard work; BBB-accredited with free estimates."},{n:"South Florida Water",c:"Water Treatment",r:0,v:false,tier:"free",tel:"(888) 506-6821",note:"Family-owned water treatment company with 20+ years in business, BBB A+ accredited. Sells, installs and services water softeners, conditioners, salt-free systems and reverse osmosis throughout The Villages; licensed and insured."},{n:"The Powerwash Guy",c:"Pressure Washing",r:0,v:false,tier:"free",tel:"(352) 223-6090",note:"Pressure washing and window washing company at 2518 Burnsed Blvd, The Villages. Driveways, house washing, gutters and windows for residential customers. Mon-Fri 9am-5pm."},{n:"Premier Shades & Shutters",c:"Blinds & Shutters",r:0,v:false,tier:"free",tel:"(352) 355-5954",note:"Custom window treatment company in The Villages. Plantation shutters, blinds and shades with in-home consultations. Mon-Fri 9am-5pm, Sat 10am-3pm."},{n:"Instant Appliance Repair",c:"Appliance Repair",r:0,v:false,tier:"free",tel:"(352) 403-1890",note:"Family-owned appliance repair business in The Villages, in business over 35 years. Services LG, Samsung, Whirlpool, Kenmore, Speed Queen, Frigidaire, GE, KitchenAid and more. Mon-Thu 8am-4pm, Fri 8am-11am, closed weekends."},{n:"Affordable Lock & Security Solutions",c:"Locksmith",r:0,v:false,tier:"free",tel:"(888) 999-5625",note:"Locksmith and security company at 356 S Highway 441 in The Villages; parent company has served Central Florida since 1970. Residential and auto locksmith work, high-security locks, safes and security cameras. Mon-Fri 8:30am-5pm."},{n:"Stipes Seamless Gutters",c:"Gutters",r:0,v:false,tier:"free",tel:"(352) 390-7744",note:"Family-owned and operated gutter company with 10+ years of experience serving The Villages and Wildwood. Seamless gutter installation and repair, underground drains and attic stairs."},{n:"Mansfield Landscaping",c:"Landscape Curbing",r:0,v:false,tier:"free",tel:"(352) 561-8537",note:"Local landscaping company installing custom decorative concrete landscape curbing throughout The Villages, plus general landscaping services."},{n:"Discount Mini Storage of The Villages",c:"Storage",r:0,v:false,tier:"free",tel:"(352) 259-8128",note:"Self-storage facility at 708 S Hwy 441 in Lady Lake serving The Villages. Climate-controlled and standard units plus RV and boat storage."},{n:"Appliance Repair Specialists",c:"Appliance Repair",r:0,v:false,tier:"free",tel:"(352) 203-0481",note:"Appliance repair company with a Villages-area location; LG and Samsung factory-trained technicians, same-day service and free service call with repair. Open Mon-Fri, Sat 8am-12pm, closed Sunday."},{n:"DNA Locksmith",c:"Locksmith",r:0,v:false,tier:"free",tel:"(352) 507-5397",note:"Veteran-owned 24/7 mobile locksmith based in Lady Lake serving The Villages, Fruitland Park, Summerfield and Leesburg. Home rekeys, lockouts, deadbolts, electronic locks and automotive keys; BBB-listed with 90-day warranty on work."},{n:"Larry's Gutters",c:"Gutters",r:0,v:false,tier:"free",tel:"(352) 460-0450",note:"Gutter company based in Fruitland Park serving The Villages. Seamless gutter installation, gutter guards, cleaning and repair; free quotes."},{n:"Curb It Company of Lady Lake",c:"Landscape Curbing",r:0,v:false,tier:"free",tel:"(352) 821-4800",note:"Continuous concrete landscape border installer based in Lady Lake, serving Central Florida and The Villages for over 30 years. Multiple curb styles and colors; free estimates."},{n:"44 Self Storage",c:"Storage",r:0,v:false,tier:"free",tel:"(352) 399-2438",note:"Self-storage facility at 5688 E SR 44 in Wildwood serving The Villages. Office hours Mon-Fri 9am-5pm, Sat 9am-4pm, closed Sunday."},
-{n:"Brownings Aluminum & Screen Repair",c:"Screen Enclosures",r:0,v:false,tier:"free",tel:"(352) 680-0280",note:"Veteran-owned, family-operated screen enclosure company serving The Villages. Screen repair, full panel rescreening, pool cages, lanais, gutters and soffit. Free estimates. Office Mon-Fri 9am-5pm."},
-{n:"FertiGator Lawn Care",c:"Irrigation",r:0,v:false,tier:"free",tel:"(352) 314-2867",note:"Irrigation repair and maintenance in The Villages, Lady Lake and Wildwood since 2005. Fixes sprinkler heads, nozzles, rain sensors and smart systems; twice-yearly tune-up program. A+ BBB rating. Mon-Fri 8am-4pm."},
-{n:"C&C Decorative Concrete",c:"Concrete Coatings",r:0,v:false,tier:"free",tel:"(352) 480-0123",note:"Family-owned decorative concrete company serving The Villages and Central Florida. Driveway painting and coatings, epoxy and polyaspartic garage floors, pool decks, patios, staining and sealing."},
-{n:"Express Hearing Care",c:"Hearing Care",r:0,v:false,tier:"free",tel:"(352) 751-6400",note:"Hearing aid provider at 541 Fieldcrest Dr in The Villages. Hearing tests, hearing aid fittings and walk-in care; works with Starkey and Signia devices. Mon-Fri 9am-4pm."},
-{n:"Shannon Barley PA",c:"Financial / Tax",r:0,v:false,tier:"free",tel:"(352) 748-8000",note:"Full-service CPA firm with offices in Wildwood and The Villages (2113 Everglades Lane #180). Tax preparation and planning, accounting and business consulting for individuals and small businesses."},
-{n:"Villages Irrigation LLC",c:"Irrigation",r:0,v:false,tier:"free",tel:"(352) 235-0000",note:"Locally owned irrigation company based in Oxford serving The Villages. Sprinkler repair and installation, timers, valves, heads, rain gauges and broken pipe repair for all brands; frequently recommended on Talk of The Villages."},
-{n:"Chuck Farrell's Air Conditioning & Heating",c:"HVAC / AC",r:0,v:false,tier:"free",tel:"(352) 753-9497",note:"Family-owned AC contractor at 39475 County Rd 25 in Lady Lake. AC and heating repair, installation and maintenance serving The Villages, Lady Lake, Leesburg and Wildwood. Mon-Fri 8am-5pm."},
-{n:"Hema Rupnarain CPA PA",c:"Financial / Tax",r:0,v:false,tier:"free",tel:"(352) 351-9880",note:"Full-service CPA firm at 3251 Wedgewood Ln in The Villages. Individual and business tax prep, bookkeeping, estates and trusts, IRS representation and QuickBooks support. FICPA member firm. Mon-Fri 9am-5pm."},
-{n:"Village Painting LLC",c:"Painting",r:0,v:false,tier:"free",tel:"(352) 571-0353",note:"Owner-operated painting company in The Villages run by Nick Chriscinski. Interior and exterior residential painting; known on Nextdoor for meticulous, neat work at reasonable cost."},
-{n:"HearingLife of The Villages",c:"Hearing Care",r:0,v:false,tier:"free",tel:"(352) 667-7784",note:"Hearing care center at 3612 Wedgewood Lane in The Villages. Hearing tests, hearing aid fittings, repairs and follow-up care from Dr. Danielle Rosier and team; part of the national HearingLife network."},
-{n:"VCA Buffalo Ridge Animal Hospital",c:"Veterinary",r:0,v:false,tier:"free",tel:"(352) 750-4711",note:"Full-service animal hospital at 748 Village Campus Cir in The Villages. Preventive care, wellness programs, dentistry, ultrasound, radiology, soft tissue surgery, boarding and grooming. Mon-Fri from 8:30am, Sat 8am-5pm."},
-{n:"In Charge Electric",c:"Electricians",r:0,v:false,tier:"free",tel:"(352) 350-7878",note:"Family-owned, state-licensed electrician at 1000 N Blvd E in Leesburg, established 2007. Flat-rate pricing; serves The Villages, Lady Lake, Fruitland Park, Wildwood and Summerfield. BBB accredited, A+ rating. Mon-Fri 9am-5pm."},
-{n:"Two Men and a Truck — Ocala/The Villages",c:"Moving",r:0,v:false,tier:"free",tel:"(352) 353-8079",note:"Local franchise of the national moving company at 160 SE County Hwy 484 in Ocala. Local and long-distance moving, packing and storage serving The Villages and surrounding tri-county area."},
-{n:"Lake Eye Associates — The Villages",c:"Eye Care",r:0,v:false,tier:"free",tel:"(352) 750-2020",note:"Ophthalmology and optometry practice at 1400 N US Hwy 441, Ste 521 in The Villages. General eye care, cataract surgery, LASIK, eyelid surgery and on-site optical shop with licensed opticians. Mon-Fri 8am-5pm."},
-{n:"Tuffy Tire & Auto Service Center — Summerfield",c:"Auto",r:0,v:false,tier:"free",tel:"(352) 322-4398",note:"AAA-approved auto repair at 16676 US Hwy 441 in Summerfield, minutes from The Villages. Tires, brakes, alignments, oil changes, batteries, suspension and exhaust. Open 7 days."},
-{n:"Colony Plaza Animal Hospital",c:"Veterinary",r:0,v:false,tier:"free",tel:"(352) 633-7327",note:"Full-service veterinary hospital at 340 Heald Way, Bldg 320 in The Villages. Wellness and preventive care, dentistry, surgery, diagnostics, urgent care, boarding and grooming. Mon-Fri 8am-5pm, Sat 8am-1pm, closed Sunday; patients seen by appointment."},
-{n:"EyeSite of The Villages",c:"Eye Care",r:0,v:false,tier:"free",tel:"(352) 674-3937",note:"Optometry practice with two Villages locations - 2909 Traverse Trail near Brownwood and 2198 Everglades Lane at Magnolia Plaza. Medical eye exams, retinal imaging, dry-eye treatment and a full optical shop; golf cart accessible. Mon-Fri 9am-5pm, closed weekends."},
-{n:"Exceptional Urgent Care",c:"Healthcare",r:0,v:false,tier:"free",tel:"(352) 391-5200",note:"Physician-owned urgent care at 13767 US Hwy 441, Lady Lake, serving The Villages. No appointment needed - call ahead for the waitlist. On-site lab with results in under 15 minutes, X-ray, EKG, sutures and splinting, plus telemedicine visits. Mon-Fri 9am-5pm, Sat 9am-3pm, closed Sunday."},
-{n:"Dino Screens & Aluminum",c:"Screen Enclosures",r:0,v:false,tier:"free",tel:"(352) 461-0503",note:"Family-operated, veteran-owned screen and aluminum company at 8472 NE 43rd Way, Wildwood, serving The Villages plus Sumter, Lake, Marion and Citrus counties. Pool cages, lanais, screen repair and full rescreens using Phifer mesh. BBB A+ rated; free estimates."},
-{n:"ERA Grizzard Real Estate \u2014 The Villages",c:"Real Estate",r:0,v:false,tier:"free",tel:"(352) 259-4900",note:"Family-owned brokerage serving Central Florida since the 1960s, with a dedicated Villages office at 840 County Road 466, Lady Lake. Buyer and seller representation, relocation help and property management."},
-{n:"AllSolar Energy",c:"Solar",r:0,v:false,tier:"free",tel:"(866) 412-4218",note:"Florida solar and battery provider with a Villages showroom at 4085 Wedgewood Lane, Suite 400, The Villages. Residential and commercial solar panel systems, battery backup and service for existing systems throughout Central Florida."},
-{n:"Central Mobility & Rehab Equipment",c:"Mobility / Medical",r:0,v:false,tier:"free",tel:"(352) 742-7878",note:"Durable medical equipment and mobility store at 11433 US Hwy 441, Tavares, serving The Villages. Mobility scooters, power wheelchairs, lift chairs, rollators, compression stockings and vehicle lifts, plus in-house and house-call repairs. Mon-Fri 8:30am-5pm, Sat 10am-2pm, closed Sunday."},
-{n:"Squeegeez Services",c:"Window Cleaning",r:0,v:false,tier:"free",tel:"(352) 900-1599",note:"Family-owned window cleaning company serving The Villages, Leesburg and Lake County for over 40 years. Window cleaning, pressure washing, screen repair, gutter cleaning and solar panel cleaning; the owners do the work, not subcontractors. Free estimates by phone or text."},
-{n:"The Sleep Center",c:"Mattress / Furniture",r:0,v:false,tier:"free",tel:"(352) 753-0672",note:"Locally owned mattress showroom at 2255A Parr Dr in The Villages. Mattresses and adjustable bases with assembly and same-day delivery. Mon-Sat 10am-7pm, Sun 12-6pm."},
-{n:"Solar Controllers",c:"Window Tinting",r:0,v:false,tier:"free",tel:"(352) 690-1820",note:"3M Authorized window film dealer serving The Villages and Central Florida for 20+ years. Residential and commercial window tinting and solar film, plus replacement windows. Free estimates."},
-{n:"Poopity Scoop",c:"Pet Waste Removal",r:0,v:false,tier:"sponsor",tel:"(877) 699-7667",note:"Locally owned, veteran- and law enforcement-founded pet waste removal serving homeowners, HOAs and communities throughout The Villages and surrounding areas. Weekly and flexible service plans, sanitized equipment and a no-judgment guarantee. Discounts for seniors, veterans and first responders. Book online at poopityscoopfl.com."}];
+const CATS=["Golf Carts", "HVAC / AC", "Real Estate", "Healthcare", "Lawn & Landscaping", "Pest Control", "Plumbing", "Electricians", "Pet Services", "Home / Handyman", "Cleaning", "Moving", "Auto", "Legal / Estate", "Roofing", "Painting", "Pools & Patios", "Insurance", "Computer / Tech", "Garage Doors", "Home Watch", "Pressure Washing", "Windows & Sunrooms", "Flooring", "Water Treatment", "Blinds & Shutters", "Tree Service", "Appliance Repair", "Locksmith", "Gutters", "Landscape Curbing", "Storage", "Screen Enclosures", "Irrigation", "Concrete Coatings", "Hearing Care", "Financial / Tax", "Veterinary", "Eye Care", "Solar", "Mobility / Medical", "Window Cleaning", "Mattress / Furniture", "Window Tinting", "Pet Waste Removal"];
+const B=[
+{
+"n": "PC Wizards",
+"c": "Computer / Tech",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 350-0610",
+"note": "Mobile PC and Mac repair serving The Villages, Lady Lake and Leesburg. On-site, remote and pickup/drop-off service; virus removal, hardware repair, data recovery, Wi-Fi setup. No storefront. Mon-Fri 10am-5pm."
+},
+{
+"n": "Southern Oaks Home Watch",
+"c": "Home Watch",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 750-9442",
+"note": "Owner-operated home watch based in The Villages. Weekly or bi-weekly interior and exterior inspections, leak and pest checks, A/C and breaker checks, written checklist reports, plus owner arrival prep and closing service."
+},
+{
+"n": "Floor Coverings International of The Villages",
+"c": "Flooring",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 995-2482",
+"note": "Mobile flooring showroom serving The Villages. In-home design consultation with carpet, tile, vinyl, laminate and hardwood samples, plus measurement and installation. Mon-Fri 8am-5pm."
+},
+{
+"n": "Village Pet Villas",
+"c": "Pet Services",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 750-3000",
+"note": "Pet grooming for dogs and cats at 102 LaGrande Blvd, Lady Lake, affiliated with Village Veterinarian. Baths, haircuts, nail trims and styling. Mon-Sat 8am-4pm, closed Sunday."
+},
+{
+"n": "McGuire Tree Service & Land Clearing",
+"c": "Tree Service",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 397-8244",
+"note": "Family-owned, fully insured tree company serving The Villages and Sumter County since 2016. Tree removal, trimming and palm pruning, stump grinding, brush and lot clearing. Mon-Fri 7am-6pm, Sat 8am-2pm, 24/7 storm response."
+},
+{
+"n": "Miller & Sons Plumbing",
+"c": "Plumbing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 269-1952",
+"note": "Small family-owned plumbing company (Lic. CFC1429711) with a Villages-area office at 4313 E CR 466, Oxford. Repairs, emergency service, remodels, new construction and water treatment. Military and senior discounts; free consultation."
+},
+{
+"n": "Pest 911",
+"c": "Pest Control",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 629-9111",
+"note": "Family-owned pest control based at 12785 SE Hwy 42, Weirsdale, serving The Villages since 1985. Residential and commercial pest control, termite inspections and fumigation, WDO/real estate inspections, mosquito control and lawn fertilization. Call or text for a free quote."
+},
+{
+"n": "Accurso Automobile Repair",
+"c": "Auto",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 748-9004",
+"note": "Locally owned NAPA AutoCare Center at 11615 CR 108, Oxford, just west of Walmart on CR 466. Owner Jason Accurso is an ASE Certified Master Technician. Diagnostics, brakes, A/C, engine and transmission work with a 12-month/12,000-mile NAPA warranty. Mon to Thu 8am to 5pm, Fri 8am to noon."
+},
+{
+"n": "Miss Kate's Bed & Biscuit",
+"c": "Pet Services",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 575-2020",
+"note": "Dog and cat boarding plus doggy daycare on 5 shaded acres at 751 NW 111th Lane, Oxford, about 6 miles from The Villages. Owners live on site, climate-controlled suites and live check-in cameras. Open 7 days, 7am to 7pm; facility tours Sun to Wed by appointment."
+},
+{
+"n": "Realty Executives in The Villages",
+"c": "Real Estate",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-7500",
+"note": "Independently owned full-service resale brokerage at Liberty Plaza, 11714 NE 62nd Terrace, Suite 300, The Villages. Buyer and seller representation, home valuations and listings across The Villages, Lady Lake and the surrounding area."
+},
+{
+"n": "The Villages Golf Cars",
+"c": "Golf Carts",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-6750",
+"note": "The official dealer, sales, service, rentals & cart gas. Locations at Spanish Springs (352-750-3410), Lake Sumter Landing (352-753-6750), Brownwood (352-205-8909) and Eastport (352-751-3360). Open 7 days."
+},
+{
+"n": "Battery Boys",
+"c": "Golf Carts",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 643-1241",
+"note": "Mobile golf cart batteries & repair, they come to your driveway. Authorized Trojan battery dealer. Mon to Fri 8am to 5pm."
+},
+{
+"n": "Munn's Sales & Service",
+"c": "HVAC / AC",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 787-7741",
+"note": "AC & heating repair, service and installation serving The Villages, Lady Lake, Wildwood and Leesburg. Mon to Fri 7:30am to 8pm."
+},
+{
+"n": "Properties of The Villages",
+"c": "Real Estate",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-6655",
+"note": "The official sales team for new homes and resales in The Villages. Sales & information centers open 7 days, 8am to 6pm."
+},
+{
+"n": "The Villages Health (CenterWell)",
+"c": "Healthcare",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 674-1700",
+"note": "Senior-focused primary care and specialty centers across The Villages, now part of CenterWell Senior Primary Care."
+},
+{
+"n": "Massey Services",
+"c": "Lawn & Landscaping",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 259-6991",
+"note": "GreenUP lawn fertilization, weed control, aeration, irrigation maintenance and pest control. Local office at 606 Hoopfer Way, Lady Lake, serving The Villages since 1985. Free inspections."
+},
+{
+"n": "Deans Services",
+"c": "Pest Control",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 787-5300",
+"note": "Family-owned pest control and lawn care based in Leesburg, serving The Villages area since 1980. Mon to Fri 8am to 5pm."
+},
+{
+"n": "Mike Scott Plumbing",
+"c": "Plumbing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(866) 314-4443",
+"note": "Plumbing, septic, irrigation and gas services across Sumter, Lake and Marion counties including The Villages. Open 24/7."
+},
+{
+"n": "JJ Electricians",
+"c": "Electricians",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 268-9707",
+"note": "Locally owned, licensed & insured electricians (Lic. EC13011671) at 1080 Bichara Blvd, Lady Lake. Repairs, panel upgrades, rewiring, lighting. 24/7 emergency service."
+},
+{
+"n": "Woof Gang Bakery & Grooming",
+"c": "Pet Services",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 775-4654",
+"note": "Pet grooming, gourmet treats and supplies at 3682 Meggison Rd in The Villages (Magnolia Plaza area). Open 7 days."
+},
+{
+"n": "Mr. Handyman of The Villages",
+"c": "Home / Handyman",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 877-2964",
+"note": "Locally owned, licensed & insured handyman service, repairs, installations, drywall, tile and home maintenance. Part of the national Mr. Handyman network serving homeowners since 1996."
+},
+{
+"n": "Molly Maid of The Villages",
+"c": "Cleaning",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 702-4660",
+"note": "Customized recurring and one-time house cleaning for The Villages area. Free estimates; part of the national Molly Maid network."
+},
+{
+"n": "Village Mover",
+"c": "Moving",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 751-2750",
+"note": "Local and long-distance moving based at 611 N Dixie Ave, Fruitland Park, serving The Villages. BBB-listed. Mon & Fri 8am to 6pm, Sat 8am to 12:30pm."
+},
+{
+"n": "Sumter Tire & Auto",
+"c": "Auto",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 748-6556",
+"note": "Second-generation family auto shop in Wildwood since 1986, tires, oil changes, brakes, alignments and ASE-certified repair. Mon to Fri 8am to 5pm, Sat 8am to noon."
+},
+{
+"n": "BCN Law Firm (Boyette, Cummins & Nailos)",
+"c": "Legal / Estate",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 775-4739",
+"note": "Estate planning, wills, trusts and probate attorneys with an office at 8564 E CR 466, Suite 306, The Villages."
+},
+{
+"n": "State Certified Roofing & Construction",
+"c": "Roofing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 696-8989",
+"note": "Veteran-owned, dual-licensed roofer (Lic. CCC1334499 / CRC1335172) based in Belleview serving The Villages, Lady Lake and Wildwood. Roof repair, replacement, inspections, gutters and 24/7 storm response."
+},
+{
+"n": "Don Ellis Painting & Pressure Cleaning",
+"c": "Painting",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 259-0433",
+"note": "Interior & exterior painting and pressure cleaning, established 1990. Based in Summerfield serving The Villages and central Florida. Senior discounts. Mon to Fri 9am to 5pm."
+},
+{
+"n": "T & D Patio & Pool",
+"c": "Pools & Patios",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 391-1036",
+"note": "Local pool and patio company at 2255 Parr Dr in The Villages, pool construction, cages/enclosures and patio furnishings. Builds many of the pools in The Villages."
+},
+{
+"n": "The Villages Insurance Partners (The Baldwin Group)",
+"c": "Insurance",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 751-6622",
+"note": "Hometown independent agency, home, auto, golf cart and business insurance tailored to Villages residents. Now part of The Baldwin Group; same local advisors."
+},
+{
+"n": "uBreakiFix by Asurion, The Villages",
+"c": "Computer / Tech",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 775-3777",
+"note": "Phone, computer, tablet and game-console repair at 3463 Wedgewood Lane. Free diagnostics, most repairs same day, 1-year warranty. Mon to Sat 10am to 7pm, closed Sun."
+},
+{
+"n": "Sunshine Air Conditioning",
+"c": "HVAC / AC",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 353-7922",
+"note": "Carrier Factory Authorized Dealer (Lic. CAC1821436) based in Belleview serving The Villages. AC/heating repair, installation, electrical and water heaters. 24/7 emergency response, free estimates, 100% satisfaction guarantee."
+},
+{
+"n": "Duke's Garage Doors",
+"c": "Garage Doors",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 205-4799",
+"note": "Garage door repair, installation, openers and garage screens from the local office at 510 CR 466, Lady Lake. Serving Central Florida since 2002 (Lic. CBC1254791). Same-day service, no service-call charge, open 24 hours."
+},
+{
+"n": "Village Home Watch & Services",
+"c": "Home Watch",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 456-8587",
+"note": "NHWA-accredited, veteran-owned home watch for seasonal residents and snowbirds, inspections, storm prep, keyholder and concierge services. Licensed, bonded & insured. Mon to Fri 8am to 5pm."
+},
+{
+"n": "Village Dental",
+"c": "Healthcare",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 633-4145",
+"note": "General and cosmetic dentistry with three offices in The Villages: Lagrande Blvd (352-633-4145), Burnsed Blvd (352-750-8070) and Fieldcrest Dr (352-205-7667). Mon to Fri 8am to 4pm."
+},
+{
+"n": "Sharp Lawn & Landscape",
+"c": "Lawn & Landscaping",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 399-5877",
+"note": "Lawn care, sod, irrigation, landscaping and pavers based at 3515 Wedgewood Ln in The Villages."
+},
+{
+"n": "Sandpiper Softwash",
+"c": "Pressure Washing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 601-7650",
+"note": "Soft washing and pressure washing serving The Villages, house washing, roof and gutter cleaning, driveway and pool cage cleaning, rust removal. 150+ Google reviews. Free estimates, open daily 7am to 7pm."
+},
+{
+"n": "White Aluminum & Windows",
+"c": "Windows & Sunrooms",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 787-6783",
+"note": "Sunrooms, screen rooms, pool enclosures, windows, doors and storm protection since 1955. Showroom at 2101 US Hwy 441, Leesburg, with a dedicated Villages team. Mon to Fri 8am to 4pm, Sat 8am."
+},
+{
+"n": "Great Lakes Carpet & Tile",
+"c": "Flooring",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 689-0210",
+"note": "Carpet, tile, wood and laminate flooring serving The Villages area since 1991. Showrooms in Wildwood (850 S Main St), Lady Lake, Leesburg and Clermont. BBB-listed."
+},
+{
+"n": "Sunshine Water Systems",
+"c": "Water Treatment",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 290-2945",
+"note": "Locally owned water treatment, softeners, whole-home filtration, reverse osmosis, well systems and free water tests. 15 years serving The Villages area. Mon to Thu 8am to 4:30pm, Fri 8am to 4pm."
+},
+{
+"n": "Shutters Or Blinds",
+"c": "Blinds & Shutters",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 771-2093",
+"note": "Family-owned blinds, shades and shutters company in The Villages with 20+ years' experience. Free consultation and estimates. Mon to Fri 9am to 5pm."
+},
+{
+"n": "MaidPro The Villages",
+"c": "Cleaning",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 218-6939",
+"note": "Locally owned and operated residential cleaning service based in Wildwood, serving The Villages, Lady Lake, Leesburg and Eustis. Weekly, bi-weekly and one-time cleanings using a 49-point checklist."
+},
+{
+"n": "Movers & Shakers",
+"c": "Moving",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 350-6916",
+"note": "Local moving company at 8600B E CR 466 in The Villages. Open Mon-Fri 7:30am-5pm, Sat 8am-3pm, closed Sunday."
+},
+{
+"n": "Millhorn Elder Law Planning Group",
+"c": "Legal / Estate",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-9333",
+"note": "Elder law and estate planning firm founded by Eric Millhorn. Villages office at 3251 Wedgewood Lane (golf cart accessible) plus a Wildwood office on US Hwy 301. Wills, trusts, probate and long-term care planning."
+},
+{
+"n": "ACG South Insurance Agency",
+"c": "Insurance",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-2500",
+"note": "Independent insurance agency at 955 Bichara Blvd in The Villages. Home, auto and commercial coverage; appointed with Travelers."
+},
+{
+"n": "Odd Job Handyman Services",
+"c": "Home / Handyman",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 459-1158",
+"note": "Handyman serving The Villages area with roughly 40 years of experience in painting, drywall and general home repairs."
+},
+{
+"n": "Batterbee Roofing",
+"c": "Roofing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 748-6300",
+"note": "Locally owned roofing and gutter contractor (Lic. CCC1326176) at 4049 NE 120th Xing, Oxford. Roof replacement, repair, inspections, seamless gutters, skylights and solar tubes. Owens Corning Platinum Preferred Contractor; phones answered 24/7."
+},
+{
+"n": "Sun State Power",
+"c": "Electricians",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 561-3621",
+"note": "BBB-accredited licensed electrical contractor (Lic. EC13010382) based at 13520 SE 36th Ave, Summerfield. Panels, generators, EV chargers, lighting, surge protection and commercial work. Mon to Fri 7am to 4pm; free estimates."
+},
+{
+"n": "TriCounty Pool & Spa",
+"c": "Pools & Patios",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 326-0600",
+"note": "Locally owned pool contractor (Lic. CPC1457773) serving The Villages for over 14 years. Pool installation, weekly maintenance, repairs, liners and stain removal, plus a spa and pool-supply showroom. Free inspections and quotes."
+},
+{
+"n": "The Garage Door Doctor",
+"c": "Garage Doors",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 257-3321",
+"note": "Family-owned garage door company based in Belleview with 30+ years of experience serving The Villages, Lady Lake, Summerfield and Ocala. Door and opener installation, spring, cable and roller repair, maintenance; emergency calls available."
+},
+{
+"n": "Royal Décor Company",
+"c": "Painting",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 552-8082",
+"note": "Family-owned, licensed and insured painting contractor serving The Villages for over 40 years. Interior and exterior house painting, cabinet and furniture painting, faux finishes, epoxy and stained concrete floors, and pressure washing. Free estimates."
+},
+{
+"n": "First Choice Windows",
+"c": "Windows & Sunrooms",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 433-0343",
+"note": "Family-owned window and door replacement company (Lic. CBC1267851) at 1510 SW 17th St, Ocala. Energy-efficient replacement windows, exterior doors, sunrooms and lanai conversions serving The Villages, Marion, Lake and Sumter counties. Mon-Fri 9am-5pm; free in-home estimates."
+},
+{
+"n": "JT's Tree Removal",
+"c": "Tree Service",
+"r": 0,
+"v": false,
+"tel": "(352) 504-1210",
+"tier": "free",
+"note": "Licensed and insured tree company in business since 2008 serving The Villages, Lady Lake, Leesburg and Lake County. Tree removal, trimming, stump grinding and storm hazard work; BBB-accredited with free estimates."
+},
+{
+"n": "South Florida Water",
+"c": "Water Treatment",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(888) 506-6821",
+"note": "Family-owned water treatment company with 20+ years in business, BBB A+ accredited. Sells, installs and services water softeners, conditioners, salt-free systems and reverse osmosis throughout The Villages; licensed and insured."
+},
+{
+"n": "The Powerwash Guy",
+"c": "Pressure Washing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 223-6090",
+"note": "Pressure washing and window washing company at 2518 Burnsed Blvd, The Villages. Driveways, house washing, gutters and windows for residential customers. Mon-Fri 9am-5pm."
+},
+{
+"n": "Premier Shades & Shutters",
+"c": "Blinds & Shutters",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 355-5954",
+"note": "Custom window treatment company in The Villages. Plantation shutters, blinds and shades with in-home consultations. Mon-Fri 9am-5pm, Sat 10am-3pm."
+},
+{
+"n": "Instant Appliance Repair",
+"c": "Appliance Repair",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 403-1890",
+"note": "Family-owned appliance repair business in The Villages, in business over 35 years. Services LG, Samsung, Whirlpool, Kenmore, Speed Queen, Frigidaire, GE, KitchenAid and more. Mon-Thu 8am-4pm, Fri 8am-11am, closed weekends."
+},
+{
+"n": "Affordable Lock & Security Solutions",
+"c": "Locksmith",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(888) 999-5625",
+"note": "Locksmith and security company at 356 S Highway 441 in The Villages; parent company has served Central Florida since 1970. Residential and auto locksmith work, high-security locks, safes and security cameras. Mon-Fri 8:30am-5pm."
+},
+{
+"n": "Stipes Seamless Gutters",
+"c": "Gutters",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 390-7744",
+"note": "Family-owned and operated gutter company with 10+ years of experience serving The Villages and Wildwood. Seamless gutter installation and repair, underground drains and attic stairs."
+},
+{
+"n": "Mansfield Landscaping",
+"c": "Landscape Curbing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 561-8537",
+"note": "Local landscaping company installing custom decorative concrete landscape curbing throughout The Villages, plus general landscaping services."
+},
+{
+"n": "Discount Mini Storage of The Villages",
+"c": "Storage",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 259-8128",
+"note": "Self-storage facility at 708 S Hwy 441 in Lady Lake serving The Villages. Climate-controlled and standard units plus RV and boat storage."
+},
+{
+"n": "Appliance Repair Specialists",
+"c": "Appliance Repair",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 203-0481",
+"note": "Appliance repair company with a Villages-area location; LG and Samsung factory-trained technicians, same-day service and free service call with repair. Open Mon-Fri, Sat 8am-12pm, closed Sunday."
+},
+{
+"n": "DNA Locksmith",
+"c": "Locksmith",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 507-5397",
+"note": "Veteran-owned 24/7 mobile locksmith based in Lady Lake serving The Villages, Fruitland Park, Summerfield and Leesburg. Home rekeys, lockouts, deadbolts, electronic locks and automotive keys; BBB-listed with 90-day warranty on work."
+},
+{
+"n": "Larry's Gutters",
+"c": "Gutters",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 460-0450",
+"note": "Gutter company based in Fruitland Park serving The Villages. Seamless gutter installation, gutter guards, cleaning and repair; free quotes."
+},
+{
+"n": "Curb It Company of Lady Lake",
+"c": "Landscape Curbing",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 821-4800",
+"note": "Continuous concrete landscape border installer based in Lady Lake, serving Central Florida and The Villages for over 30 years. Multiple curb styles and colors; free estimates."
+},
+{
+"n": "44 Self Storage",
+"c": "Storage",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 399-2438",
+"note": "Self-storage facility at 5688 E SR 44 in Wildwood serving The Villages. Office hours Mon-Fri 9am-5pm, Sat 9am-4pm, closed Sunday."
+},
+{
+"n": "Brownings Aluminum & Screen Repair",
+"c": "Screen Enclosures",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 680-0280",
+"note": "Veteran-owned, family-operated screen enclosure company serving The Villages. Screen repair, full panel rescreening, pool cages, lanais, gutters and soffit. Free estimates. Office Mon-Fri 9am-5pm."
+},
+{
+"n": "FertiGator Lawn Care",
+"c": "Irrigation",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 314-2867",
+"note": "Irrigation repair and maintenance in The Villages, Lady Lake and Wildwood since 2005. Fixes sprinkler heads, nozzles, rain sensors and smart systems; twice-yearly tune-up program. A+ BBB rating. Mon-Fri 8am-4pm."
+},
+{
+"n": "C&C Decorative Concrete",
+"c": "Concrete Coatings",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 480-0123",
+"note": "Family-owned decorative concrete company serving The Villages and Central Florida. Driveway painting and coatings, epoxy and polyaspartic garage floors, pool decks, patios, staining and sealing."
+},
+{
+"n": "Express Hearing Care",
+"c": "Hearing Care",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 751-6400",
+"note": "Hearing aid provider at 541 Fieldcrest Dr in The Villages. Hearing tests, hearing aid fittings and walk-in care; works with Starkey and Signia devices. Mon-Fri 9am-4pm."
+},
+{
+"n": "Shannon Barley PA",
+"c": "Financial / Tax",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 748-8000",
+"note": "Full-service CPA firm with offices in Wildwood and The Villages (2113 Everglades Lane #180). Tax preparation and planning, accounting and business consulting for individuals and small businesses."
+},
+{
+"n": "Villages Irrigation LLC",
+"c": "Irrigation",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 235-0000",
+"note": "Locally owned irrigation company based in Oxford serving The Villages. Sprinkler repair and installation, timers, valves, heads, rain gauges and broken pipe repair for all brands; frequently recommended on Talk of The Villages."
+},
+{
+"n": "Chuck Farrell's Air Conditioning & Heating",
+"c": "HVAC / AC",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-9497",
+"note": "Family-owned AC contractor at 39475 County Rd 25 in Lady Lake. AC and heating repair, installation and maintenance serving The Villages, Lady Lake, Leesburg and Wildwood. Mon-Fri 8am-5pm."
+},
+{
+"n": "Hema Rupnarain CPA PA",
+"c": "Financial / Tax",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 351-9880",
+"note": "Full-service CPA firm at 3251 Wedgewood Ln in The Villages. Individual and business tax prep, bookkeeping, estates and trusts, IRS representation and QuickBooks support. FICPA member firm. Mon-Fri 9am-5pm."
+},
+{
+"n": "Village Painting LLC",
+"c": "Painting",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 571-0353",
+"note": "Owner-operated painting company in The Villages run by Nick Chriscinski. Interior and exterior residential painting; known on Nextdoor for meticulous, neat work at reasonable cost."
+},
+{
+"n": "HearingLife of The Villages",
+"c": "Hearing Care",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 667-7784",
+"note": "Hearing care center at 3612 Wedgewood Lane in The Villages. Hearing tests, hearing aid fittings, repairs and follow-up care from Dr. Danielle Rosier and team; part of the national HearingLife network."
+},
+{
+"n": "VCA Buffalo Ridge Animal Hospital",
+"c": "Veterinary",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 750-4711",
+"note": "Full-service animal hospital at 748 Village Campus Cir in The Villages. Preventive care, wellness programs, dentistry, ultrasound, radiology, soft tissue surgery, boarding and grooming. Mon-Fri from 8:30am, Sat 8am-5pm."
+},
+{
+"n": "In Charge Electric",
+"c": "Electricians",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 350-7878",
+"note": "Family-owned, state-licensed electrician at 1000 N Blvd E in Leesburg, established 2007. Flat-rate pricing; serves The Villages, Lady Lake, Fruitland Park, Wildwood and Summerfield. BBB accredited, A+ rating. Mon-Fri 9am-5pm."
+},
+{
+"n": "Two Men and a Truck, Ocala/The Villages",
+"c": "Moving",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 353-8079",
+"note": "Local franchise of the national moving company at 160 SE County Hwy 484 in Ocala. Local and long-distance moving, packing and storage serving The Villages and surrounding tri-county area."
+},
+{
+"n": "Lake Eye Associates, The Villages",
+"c": "Eye Care",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 750-2020",
+"note": "Ophthalmology and optometry practice at 1400 N US Hwy 441, Ste 521 in The Villages. General eye care, cataract surgery, LASIK, eyelid surgery and on-site optical shop with licensed opticians. Mon-Fri 8am-5pm."
+},
+{
+"n": "Tuffy Tire & Auto Service Center, Summerfield",
+"c": "Auto",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 322-4398",
+"note": "AAA-approved auto repair at 16676 US Hwy 441 in Summerfield, minutes from The Villages. Tires, brakes, alignments, oil changes, batteries, suspension and exhaust. Open 7 days."
+},
+{
+"n": "Colony Plaza Animal Hospital",
+"c": "Veterinary",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 633-7327",
+"note": "Full-service veterinary hospital at 340 Heald Way, Bldg 320 in The Villages. Wellness and preventive care, dentistry, surgery, diagnostics, urgent care, boarding and grooming. Mon-Fri 8am-5pm, Sat 8am-1pm, closed Sunday; patients seen by appointment."
+},
+{
+"n": "EyeSite of The Villages",
+"c": "Eye Care",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 674-3937",
+"note": "Optometry practice with two Villages locations - 2909 Traverse Trail near Brownwood and 2198 Everglades Lane at Magnolia Plaza. Medical eye exams, retinal imaging, dry-eye treatment and a full optical shop; golf cart accessible. Mon-Fri 9am-5pm, closed weekends."
+},
+{
+"n": "Exceptional Urgent Care",
+"c": "Healthcare",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 391-5200",
+"note": "Physician-owned urgent care at 13767 US Hwy 441, Lady Lake, serving The Villages. No appointment needed - call ahead for the waitlist. On-site lab with results in under 15 minutes, X-ray, EKG, sutures and splinting, plus telemedicine visits. Mon-Fri 9am-5pm, Sat 9am-3pm, closed Sunday."
+},
+{
+"n": "Dino Screens & Aluminum",
+"c": "Screen Enclosures",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 461-0503",
+"note": "Family-operated, veteran-owned screen and aluminum company at 8472 NE 43rd Way, Wildwood, serving The Villages plus Sumter, Lake, Marion and Citrus counties. Pool cages, lanais, screen repair and full rescreens using Phifer mesh. BBB A+ rated; free estimates."
+},
+{
+"n": "ERA Grizzard Real Estate, The Villages",
+"c": "Real Estate",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 259-4900",
+"note": "Family-owned brokerage serving Central Florida since the 1960s, with a dedicated Villages office at 840 County Road 466, Lady Lake. Buyer and seller representation, relocation help and property management."
+},
+{
+"n": "AllSolar Energy",
+"c": "Solar",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(866) 412-4218",
+"note": "Florida solar and battery provider with a Villages showroom at 4085 Wedgewood Lane, Suite 400, The Villages. Residential and commercial solar panel systems, battery backup and service for existing systems throughout Central Florida."
+},
+{
+"n": "Central Mobility & Rehab Equipment",
+"c": "Mobility / Medical",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 742-7878",
+"note": "Durable medical equipment and mobility store at 11433 US Hwy 441, Tavares, serving The Villages. Mobility scooters, power wheelchairs, lift chairs, rollators, compression stockings and vehicle lifts, plus in-house and house-call repairs. Mon-Fri 8:30am-5pm, Sat 10am-2pm, closed Sunday."
+},
+{
+"n": "Squeegeez Services",
+"c": "Window Cleaning",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 900-1599",
+"note": "Family-owned window cleaning company serving The Villages, Leesburg and Lake County for over 40 years. Window cleaning, pressure washing, screen repair, gutter cleaning and solar panel cleaning; the owners do the work, not subcontractors. Free estimates by phone or text."
+},
+{
+"n": "The Sleep Center",
+"c": "Mattress / Furniture",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 753-0672",
+"note": "Locally owned mattress showroom at 2255A Parr Dr in The Villages. Mattresses and adjustable bases with assembly and same-day delivery. Mon-Sat 10am-7pm, Sun 12-6pm."
+},
+{
+"n": "Solar Controllers",
+"c": "Window Tinting",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 690-1820",
+"note": "3M Authorized window film dealer serving The Villages and Central Florida for 20+ years. Residential and commercial window tinting and solar film, plus replacement windows. Free estimates."
+},
+{
+"n": "Poopity Scoop",
+"c": "Pet Waste Removal",
+"r": 0,
+"v": false,
+"tier": "sponsor",
+"tel": "(877) 699-7667",
+"note": "Locally owned, veteran- and law enforcement-founded pet waste removal serving homeowners, HOAs and communities throughout The Villages and surrounding areas. Weekly and flexible service plans, sanitized equipment and a no-judgment guarantee. Discounts for seniors, veterans and first responders. Book online at poopityscoopfl.com."
+}
+];
 const EV=[
- {d:"SAT · 9:00am–1:00pm",t:"Brownwood Farmers Market",w:"Brownwood Paddock Square"},
- {d:"NIGHTLY · 5–9pm (6–10 summer)",t:"Free live music on the squares",w:"Spanish Springs · Lake Sumter · Brownwood"},
- {d:"TUE · 5–9pm (first full week)",t:"Market Night",w:"Spanish Springs Town Square"},
- {d:"WED · 5–9pm (first full week)",t:"Market Night",w:"Lake Sumter Landing"},
- {d:"THU · 5–9pm (first full week)",t:"Market Night",w:"Brownwood Paddock Square"},
+ {d:"Saturdays, 9am to 1pm",t:"Brownwood Farmers Market",w:"Brownwood Paddock Square",l:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
+ {d:"Every night",t:"Free live music",w:"All three town squares",l:"https://www.thevillagesentertainment.com/nightly-entertainment/"},
+ {d:"First full week, monthly",t:"Market Nights",w:"Spanish Springs, Lake Sumter and Brownwood",l:"https://www.thevillagesentertainment.com/hometown-market/"},
+ {d:"Hungry?",t:"Where to eat tonight",w:"The Villages Food",l:"https://thevillagesfood.com/"},
 ];
-let activeCat="";
-const chips=document.getElementById('chips');
-function buildChips(){
-  chips.innerHTML='<div class="chip '+(activeCat===''?'on':'')+'" onclick="pick(\'\')">All</div>'+
-    CATS.map(c=>'<div class="chip '+(activeCat===c?'on':'')+'" onclick="pick(\''+c.replace(/'/g,"")+'\')">'+c+'</div>').join('');
-}
-function pick(c){activeCat=(activeCat===c?'':c);buildChips();render();}
-buildChips();
-
-const lcat=document.getElementById('lcat');
-lcat.innerHTML=CATS.map(c=>'<option>'+c+'</option>').join('');
-
-function render(){
-  const q=document.getElementById('q').value.toLowerCase();
-  let list=B.filter(x=>{
-    if(activeCat && x.c!==activeCat) return false;
-    if(q && !(x.n.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||x.note.toLowerCase().includes(q))) return false;
-    return true;
-  });
-  const rank={sponsor:0,pro:1,free:2};
-  list.sort((u,v)=>(rank[u.tier]-rank[v.tier])||(v.r-u.r));
-  document.getElementById('none').style.display=list.length?'none':'block';
-  document.getElementById('grid').innerHTML=list.map(x=>`
-    <div class="card ${x.tier==='sponsor'?'feat':''}">
-      ${x.tier==='sponsor'?'<div class="spon">★ Category Sponsor</div>':''}
-      <div class="cname">${x.n}</div>
-      <div><span class="cat">${x.c}</span></div>
-      <div class="meta">📞 ${x.tel}</div>
-      <div>${x.note}</div>
-      <div class="actions">
-        <button class="lead" onclick="openLead('${x.c.replace(/'/g,'')}')">Get a quote</button>
-        <button class="mini">Call</button>
-        <button class="mini fill">View</button>
-      </div>
-    </div>`).join('');
-}
-render();
-document.getElementById('ev').innerHTML=EV.map(e=>`<div class="evcard"><div class="d">${e.d}</div><h3>${e.t}</h3><div class="w">📍 ${e.w}</div></div>`).join('');
-
-function openClaim(){document.getElementById('claim').classList.add('show');}
-function openLead(cat){document.getElementById('leadm').classList.add('show'); if(cat){const o=[...lcat.options].find(o=>o.value===cat); if(o)lcat.value=cat;}}
-function close_(id){document.getElementById(id).classList.remove('show');}
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
-function sendLead(){const n=document.getElementById('lname').value;if(!n){alert('Add your name first.');return;}alert("Thanks! Pro matching opens soon. For help finding a "+lcat.value+" pro now, email creative@1920studios.com.");close_('leadm');}
-function subscribe(){const e=document.getElementById('email').value;if(e&&e.includes('@')){alert("Demo: '"+e+"' added to Catalogue Weekly (Beehiiv) in the live site. 🎉");document.getElementById('email').value='';}else alert('Enter a valid email.');}
-
-let NEWS = [
-  {title:"Sumter County approves new golf-cart bridge near Eastport", date:"Today", link:"https://www.villages-news.com/"},
-  {title:"Free new-resident welcome coffee added at Lake Sumter Landing", date:"Today", link:"https://www.villages-news.com/"},
-  {title:"Pickleball club opens registration for summer ladders", date:"Yesterday", link:"https://www.villages-news.com/"},
-  {title:"Home-services scam warning issued for local residents", date:"Yesterday", link:"https://www.villages-news.com/"},
-  {title:"New medical clinic opens near Brownwood", date:"2 days ago", link:"https://www.villages-news.com/"},
-  {title:"Rec center class schedule updated for the season", date:"3 days ago", link:"https://www.villages-news.com/"},
+let NEWS=[
+  {title:"Local news from Villages-News",date:"Daily",link:"https://www.villages-news.com/"},
+  {title:"Tonight\u2019s entertainment on the squares",date:"Official",link:"https://www.thevillagesentertainment.com/nightly-entertainment/"},
+  {title:"Check a Florida contractor license before you hire",date:"Tip",link:"https://www.myfloridalicense.com/wl11.asp"},
 ];
-function renderBuzz(){
-  document.getElementById('buzz').innerHTML = NEWS.slice(0,6).map(n=>
-    `<div class="bz"><div class="dt">${n.date||'Local'}</div><a href="${n.link||'#'}" target="_blank" rel="noopener">${n.title}</a></div>`).join('');
-}
-renderBuzz();
-// optional live data: read catalogue.json / restaurants.json news if present
-fetch('restaurants.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-  if(d && Array.isArray(d.updates) && d.updates.length){ UPDATES=d.updates; renderUpdates(); }
-  if(d && Array.isArray(d.news) && d.news.length){ NEWS=d.news.map(n=>({title:n.title,date:n.date||'',link:n.link||'#'})); renderBuzz(); }
-}).catch(()=>{});
-
-
-let UPDATES = [
+let UPDATES=[
   {kind:"news",text:"The Villages Health primary care is now part of CenterWell Senior Primary Care",link:"https://thevillageshealth.com/"},
-  {kind:"news",text:"Brownwood Farmers Market runs Saturdays 9am–1pm",link:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
-  {kind:"news",text:"Free live music on the squares nightly — 6 to 10 p.m. summer hours",link:"https://www.thevillagesentertainment.com/nightly-entertainment/"},
-  {kind:"news",text:"Directory rebuilt with verified local businesses — more added weekly",link:"#"},
+  {kind:"news",text:"Brownwood Farmers Market runs Saturdays from 9am to 1pm",link:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
+  {kind:"news",text:"Looking for dinner? Browse restaurants on The Villages Food",link:"https://thevillagesfood.com/"},
 ];
-function renderUpdates(){
-  const map={opening:["t-open","Opening"],closing:["t-close","Closing"],correction:["t-fix","Correction"],news:["t-news","News"]};
-  const el=document.getElementById('ups'); if(!el) return;
-  el.innerHTML = UPDATES.slice(0,8).map(u=>{const m=map[u.kind]||map.news;
-    return `<div class="up"><span class="tag ${m[0]}">${m[1]}</span><a href="${u.link||'#'}" target="_blank" rel="noopener">${u.text}</a></div>`;}).join('');
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const qEl=document.getElementById('q');let active='',all=false;
+const USED=CATS.filter(c=>B.some(x=>x.c===c));
+function go(h){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'});render();}
+function chips(){document.getElementById('chips').innerHTML=['All'].concat(USED).map(c=>{const v=c==='All'?'':c;return `<button type="button" class="chip" aria-pressed="${active===v}" data-v="${esc(v)}">${esc(c)}</button>`;}).join('');
+  document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{active=(active===b.dataset.v?'':b.dataset.v);chips();render();});}
+function pickCat(c){active=c;qEl.value='';chips();go('#directory');}
+function render(){
+  const q=qEl.value.trim().toLowerCase();const rank={sponsor:0,pro:1,free:2};
+  const L=B.filter(x=>(!active||x.c===active)&&(!q||(x.n+' '+x.c+' '+x.note).toLowerCase().includes(q))).sort((u,v)=>((rank[u.tier]??2)-(rank[v.tier]??2))||((v.r||0)-(u.r||0)));
+  const show=(all||q||active)?L:L.slice(0,12);
+  document.getElementById('count').textContent=L.length+(L.length===1?' business':' businesses')+(active?' in '+active:'');
+  document.getElementById('none').hidden=L.length>0;document.getElementById('moreBtn').parentElement.hidden=show.length>=L.length;
+  document.getElementById('grid').innerHTML=show.map(x=>{const sp=x.tier==='sponsor',pro=x.tier==='pro';const tel=String(x.tel||'').replace(/[^0-9+]/g,'');
+    return `<article class="card${sp?' feat':''}">${sp?'<span class="tier">Category Sponsor</span>':pro?'<span class="tier">Pro</span>':''}
+      <h3>${esc(x.n)}</h3><div class="tags"><span class="tag">${esc(x.c)}</span></div>
+      <div class="note">${esc(x.note)}</div>
+      <div class="actions">${tel?`<a class="pri" href="tel:${tel}">Call ${esc(x.tel)}</a>`:''}<button type="button" data-c="${esc(x.c)}" class="ask">Get help with a job</button></div></article>`;}).join('');
+  document.querySelectorAll('#grid .ask').forEach(b=>b.onclick=()=>{const s=document.getElementById('qr-cat');const o=[...s.options].find(o=>o.value===b.dataset.c);if(o)s.value=o.value;document.getElementById('quotes').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('qr-job').focus({preventScroll:true}),600);});
 }
-renderUpdates();
-
+document.getElementById('ev').innerHTML=EV.map(e=>`<a class="fact" href="${e.l}"${e.l.indexOf('http')===0?' target="_blank" rel="noopener"':''} style="text-decoration:none"><b>${esc(e.d)}</b><span>${esc(e.t)}, ${esc(e.w)}</span></a>`).join('');
+document.getElementById('buzz').innerHTML=NEWS.map(n=>`<a class="li" href="${n.link}" target="_blank" rel="noopener"><span class="k">${esc(n.date)}</span><b>${esc(n.title)}</b></a>`).join('');
+document.getElementById('ups').innerHTML=UPDATES.map(u=>`<a class="li" href="${u.link}" target="_blank" rel="noopener"><span class="k">News</span><b>${esc(u.text)}</b></a>`).join('');
+function postId(p){return 'post-'+(p.image&&p.image.match(/\d{4}-\d\d-\d\d/)?p.image.match(/\d{4}-\d\d-\d\d/)[0]:String(p.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40));}
+fetch('/blog.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(b=>{
+  const P=(b&&b.posts||[]).slice(0,3);if(!P.length){document.getElementById('weekly').hidden=true;return;}
+  document.getElementById('posts').innerHTML=P.map(p=>`<a class="post-card" href="/blog.html#${postId(p)}">${p.image?`<img src="/${p.image}" alt="" loading="lazy">`:''}<div class="in"><span class="d">${esc(String(p.date||'').split('\u00b7')[0])}</span><h3>${esc(p.title)}</h3></div></a>`).join('');
+}).catch(()=>{});
+document.querySelectorAll('.quick button,[data-c].tile').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();pickCat(b.dataset.c);}));
+document.getElementById('moreBtn').onclick=()=>{all=true;render();};
+qEl.addEventListener('input',()=>{if(qEl.value)active='';chips();render();});
+chips();render();
+const ld={"@context":"https://schema.org","@type":"ItemList","name":"Local businesses serving The Villages, Florida","itemListElement":B.map((x,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"LocalBusiness","name":x.n,"telephone":x.tel||undefined,"description":x.note,"areaServed":"The Villages, FL"}}))};
+const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
 </script>
-
+<script>
+document.querySelectorAll('form.nf').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button[type=submit]');var t=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Sending...';}
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+    .then(function(r){if(!r.ok)throw 0;var ok=document.getElementById(f.dataset.thanks);f.hidden=true;if(ok){ok.hidden=false;ok.focus();}})
+    .catch(function(){if(b){b.disabled=false;b.textContent=t;}var m=f.querySelector('.sub-err');if(!m){m=document.createElement('div');m.className='sub-err';f.appendChild(m);}m.textContent='That did not go through. Please try again, or email creative@1920studios.com.';});
+  });
+});
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -60px 0px'}):null;
+document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in');});
+</script>
 <script id="sub-js">
 function subToggle(show){var p=document.getElementById('subscribe');if(!p)return;if(show===undefined)show=p.hidden;p.hidden=!show;if(show){var e=p.querySelector('input[type=email]');if(e)setTimeout(function(){e.focus()},50);}}
 document.addEventListener('submit',function(ev){var f=ev.target;if(!f.classList||!f.classList.contains('sub-form'))return;ev.preventDefault();
