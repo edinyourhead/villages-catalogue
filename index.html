@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/site.css?v=20261217r">
+<link rel="stylesheet" href="/site.css?v=20261217s">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1600&q=80" imagesrcset="https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1080&q=80 1080w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=2400&q=80 2400w" imagesizes="100vw">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/", "email": "creative@1920studios.com", "areaServed": {"@type": "Place", "name": "The Villages, Florida"}, "parentOrganization": {"@type": "Organization", "name": "1920 Studios", "url": "https://1920studios.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/"}</script>
@@ -103,21 +103,15 @@
   <div class="wrap">
     <div class="shead reveal"><div><span class="kicker"><b>01</b> The directory</span><h2 id="d-h">Local pros, <i>on call.</i></h2>
       <p class="lead">Real local businesses with direct phone numbers. Always confirm licenses and get a written estimate.</p></div></div>
-    <div class="vt" role="group" aria-label="How to browse"><button type="button" data-v="gx" aria-pressed="true">Explore</button><button type="button" data-v="list" aria-pressed="false">Search the full list</button></div>
-    <div class="gx" id="gx"></div>
-    <div id="listview" hidden>
-    <div class="fbar">
-      <div class="chips" id="chips" role="toolbar" aria-label="Kinds of help"></div>
-      <div class="filters">
-        <div class="fsearch"><label class="skip" for="lq">Search businesses</label><input id="lq" type="search" placeholder="Search by name or service" autocomplete="off"></div>
-        <label class="skip" for="dcat">Category</label><select id="dcat"><option value="">Every category</option></select>
-        <span class="count" id="count" aria-live="polite"></span>
-      </div>
+    <div class="dbar"><div class="cats" id="chips" role="toolbar" aria-label="Kinds of help"></div></div>
+    <div class="dtools">
+      <div class="dsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><label class="skip" for="lq">Search businesses</label><input id="lq" type="search" placeholder="Search by name or service" autocomplete="off"></div>
+      <label class="skip" for="dcat">Category</label><select id="dcat"><option value="">Every category</option></select>
     </div>
-    <ol class="cards bzs" id="grid"></ol>
+    <div class="dhead"><span class="count" id="count" aria-live="polite"></span><span class="dnote">Photos show the kind of work, not the business itself.</span></div>
+    <ol class="cards dcards bzs" id="grid"></ol>
     <div class="none" id="none" hidden><p>No one listed for that yet.</p><a class="btn btn-line" href="#quotes">Tell us the job</a><a class="none-l" href="#susan">Or ask Susan who to call</a></div>
     <div class="more"><button class="btn btn-line" id="moreBtn" type="button">View all businesses</button></div>
-    </div>
   </div>
 </section>
 
@@ -278,7 +272,7 @@
       <div><h4>For businesses</h4><ul><li><a href="/#for-business">List your business</a></li><li><a href="/#for-business">Sponsor a category</a></li><li><a href="/#faq">Questions</a></li><li><a href="mailto:creative@1920studios.com">creative@1920studios.com</a></li></ul></div>
     </div>
     <p class="ai-note"><b>About Susan</b>Susan Whitfield is an AI character created by Eddie Allen Jr. of 1920 Studios. Her words and her portrait are made with AI. The businesses and links she shares are real.</p>
-    <div class="fine">Lifestyle photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> by Alicia Christin Gerald, Cory Bjork, Gene Gallin, Logan Weaver, STAR EV (Unsplash License). They show the feeling of life here, not specific places or people from this guide. Photos of The Villages via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Villages_LSL_Lake_Sumter_pano01.jpg" target="_blank" rel="noopener">Lake Sumter Landing panorama</a> by Ebyabe, <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener license">CC BY 2.5</a>; <a href="https://commons.wikimedia.org/wiki/File:Spanish_springs_entrance_arch_the_villages_florida.jpg" target="_blank" rel="noopener">Spanish Springs arch</a> by Connor J. Williams, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener license">CC BY 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Oranges_for_sale_at_a_farmers_market_in_The_Villages_Florida.jpg" target="_blank" rel="noopener">Farmers market</a> by Whoisjohngalt, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>; Golf carts at Lake Sumter Landing by Tetraeder, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>; Polo Stadium by Whoisjohngalt, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>; Lake Sumter Landing by Ebyabe, <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener license">CC BY 2.5</a>; Spanish Springs by Tetraeder, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. &copy; 2026 The Villages Catalogue.</div>
+    <div class="fine">Lifestyle photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> by Alicia Christin Gerald, Cory Bjork, Gene Gallin, Logan Weaver, STAR EV (Unsplash License). They show the feeling of life here, not specific places or people from this guide. Directory photos of services are also from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (Unsplash License) and show the kind of work, not the listed business. Photos of The Villages via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Villages_LSL_Lake_Sumter_pano01.jpg" target="_blank" rel="noopener">Lake Sumter Landing panorama</a> by Ebyabe, <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener license">CC BY 2.5</a>; <a href="https://commons.wikimedia.org/wiki/File:Spanish_springs_entrance_arch_the_villages_florida.jpg" target="_blank" rel="noopener">Spanish Springs arch</a> by Connor J. Williams, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener license">CC BY 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Oranges_for_sale_at_a_farmers_market_in_The_Villages_Florida.jpg" target="_blank" rel="noopener">Farmers market</a> by Whoisjohngalt, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>; Golf carts at Lake Sumter Landing by Tetraeder, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>; Polo Stadium by Whoisjohngalt, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>; Lake Sumter Landing by Ebyabe, <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener license">CC BY 2.5</a>; Spanish Springs by Tetraeder, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. &copy; 2026 The Villages Catalogue.</div>
   </div>
 </footer>
 
@@ -1136,21 +1130,43 @@ const qEl=document.getElementById('q'),lq=document.getElementById('lq'),dEl=docu
 const USED=CATS.filter(c=>B.some(x=>x.c===c));
 function go(h){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'});render();}
 function fillCats(){dEl.innerHTML='<option value="">Every category</option>'+GR.map(g=>{const cs=g[1].filter(c=>USED.includes(c));return cs.length?`<optgroup label="${esc(g[0])}">${cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'';}).join('');}
+const ICO={All:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+ 'Golf carts and auto':'<path d="M5 5h13M8 5v6M16 5v6M3 11h17v5H3zM15 11l3 0"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/>',
+ 'Home repairs':'<path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.5-1.5a4 4 0 0 0-5-5zM3 21l6-6"/>',
+ 'Yard and pool':'<path d="M5 19C9 15 13 11 19 5M5 19c0-6 4-12 14-14 0 10-6 14-14 14z"/>',
+ 'Cleaning, moving and home watch':'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ Health:'<path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"/>',
+ Pets:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c3 0 5 4 5 6a2.5 2.5 0 0 1-3 2.5c-1-.3-1.3-.5-2-.5s-1 .2-2 .5A2.5 2.5 0 0 1 7 18c0-2 2-6 5-6z"/>',
+ 'Money, legal and real estate':'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/>',
+ 'Tech help':'<path d="M4 5h16v11H4zM2 19h20"/>'};
+const SHORT={'Golf carts and auto':'Golf carts','Cleaning, moving and home watch':'Cleaning and moving','Money, legal and real estate':'Money and real estate'};
+const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||ICO.All}</svg>`;
 function chips(){const el=document.getElementById('chips');
-  el.innerHTML=[['All','']].concat(GR.filter(g=>g[1].some(c=>USED.includes(c))).map(g=>[g[0],g[0]])).map(([l,v])=>`<button type="button" class="chip" aria-pressed="${grp===v}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
-  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{grp=(grp===b.dataset.v?'':b.dataset.v);active='';dEl.value='';all=false;chips();render();});}
+  const G=GR.filter(g=>g[1].some(c=>USED.includes(c)));
+  el.innerHTML=[['All','',B.length]].concat(G.map(g=>[g[0],g[0],B.filter(x=>g[1].includes(x.c)).length])).map(([l,v,n])=>`<button type="button" class="cat" aria-pressed="${grp===v}" data-v="${esc(v)}" title="${esc(l)}, ${n}">${ico(l)}<span>${esc(v?(SHORT[l]||l):'All')}</span></button>`).join('');
+  el.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{grp=(grp===b.dataset.v?'':b.dataset.v);active='';dEl.value='';all=false;chips();render();});}
 function pickCat(c){active=USED.includes(c)?c:'';const g=grpOf(active);grp=g?g[0]:'';dEl.value=active;qEl.value='';lq.value='';all=false;chips();go('#directory');}
+const PH={'Golf carts and auto':['1780598316826-48d64c225609','1646606625592-7d61da12cff0','1503376780353-7e6692767b70'],
+ 'Home repairs':['1621905251189-08b45d6a269e','1585704032915-c3400ca199e7','1504148455328-c376907d081c'],
+ 'Yard and pool':['1558904541-efa843a96f01','1416879595882-3373a0480b5b'],
+ 'Cleaning, moving and home watch':['1581578731548-c64695cc6952','1563453392212-326f5e854473','1527515637462-cff94eecc1ac'],
+ Health:['1576765608535-5f04d1e3f289','1576091160550-2173dba999ef'],
+ Pets:['1587300003388-59208cc962cb','1548199973-03cce0bbc87b'],
+ 'Money, legal and real estate':['1560518883-ce09059eeffa','1600880292203-757bb62b4baf'],
+ 'Tech help':['1486312338219-ce68d2c6f44d','1517694712202-14dd9538aa97']};
+const hsh=s=>{let h=7;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;};
+const uph=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=70`;
 function card(x){const sp=x.tier==='sponsor',pro=x.tier==='pro';const tel=String(x.tel||'').replace(/[^0-9+]/g,'');const g=grpOf(x.c);
-  const ini=(String(x.n).replace(/^The\s+/i,'').replace(/[^A-Za-z0-9]/g,'').charAt(0)||'V').toUpperCase();
-  return `<li class="card bz${sp?' feat':''}" style="--t:${g?g[2]:'#23443A'}">
-    <div class="cv"><span class="fr"></span><span class="ini">${ini}</span><span class="cu">${esc(x.c)}</span></div>
-    <div class="cb">${sp?'<div class="bdgs"><span class="bdg g">Category Sponsor</span></div>':pro?'<div class="bdgs"><span class="bdg g">Pro</span></div>':''}<h3>${esc(x.n)}</h3><p class="cm">${esc(x.c)}</p>
+  const A=PH[g?g[0]:'Home repairs']||PH['Home repairs'],id=A[hsh(x.n)%A.length];
+  return `<li class="card dc bz${sp?' feat':''}">
+    <div class="ph"><img src="${uph(id,640,400)}" srcset="${uph(id,480,300)} 480w, ${uph(id,800,500)} 800w" sizes="(max-width:640px) 92vw, (max-width:1100px) 46vw, 30vw" alt="" loading="lazy" decoding="async"><span class="cu">${esc(x.c)}</span>${sp?'<span class="tag">Category Sponsor</span>':pro?'<span class="tag">Pro</span>':''}</div>
+    <div class="cb"><h3>${esc(x.n)}</h3>
       <p class="nt">${esc(x.note)}</p>
       <div class="acts2">${tel?`<a class="call" href="tel:${tel}">Call ${esc(x.tel)}</a>`:''}<button type="button" data-c="${esc(x.c)}" class="ask cta">Get help with a job</button></div></div></li>`;}
 function render(){
   const q=lq.value.trim().toLowerCase();const rank={sponsor:0,pro:1,free:2};const G=grp?GR.find(g=>g[0]===grp):null;
   const L=B.filter(x=>(!active||x.c===active)&&(active||!G||G[1].includes(x.c))&&(!q||(x.n+' '+x.c+' '+x.note).toLowerCase().includes(q))).sort((u,v)=>((rank[u.tier]??2)-(rank[v.tier]??2))||((v.r||0)-(u.r||0)));
-  const show=(all||L.length<=15)?L:L.slice(0,12);
+  const show=(all||L.length<=16)?L:L.slice(0,12);
   document.getElementById('count').textContent=L.length+(L.length===1?' business':' businesses');
   document.getElementById('none').hidden=L.length>0;const mb=document.getElementById('moreBtn');mb.parentElement.hidden=show.length>=L.length;mb.textContent='Show all '+L.length+' businesses';
   document.getElementById('grid').innerHTML=show.map(card).join('');
@@ -1171,93 +1187,6 @@ qEl.addEventListener('input',()=>{lq.value=qEl.value;if(qEl.value){active='';grp
 lq.addEventListener('input',()=>{all=false;render();});
 dEl.addEventListener('change',()=>{active=dEl.value;const g=grpOf(active);grp=g?g[0]:'';all=false;chips();render();});
 fillCats();chips();render();
-function Galaxy(o){
-  const root=document.getElementById(o.id);if(!root)return null;
-  const mmD=matchMedia('(min-width:761px)'),mmR=matchMedia('(prefers-reduced-motion: reduce)');
-  let mode=0,dims=o.modes[0].dims,path=[],all=false,sel=-1,ang=0,last=0,hov=false,vis=true,raf=0,N=[],rings=[];
-  const NUM=['One','Two','Three','Four'];
-  root.innerHTML=`<div class="gx-top"><nav class="gx-crumbs" aria-label="Where you are"></nav>${o.modes.length>1?`<div class="gx-mode" role="group" aria-label="Explore by">${o.modes.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===0}">${esc(m.label)}</button>`).join('')}</div>`:''}</div>
-  <div class="gx-body"><div class="gx-stage" aria-hidden="true"><div class="gx-sky"></div><div class="gx-world"></div><button type="button" class="gx-back" tabindex="-1" hidden>Back</button><p class="gx-hint"></p><div class="gx-detail" hidden></div></div>
-  <div class="gx-side"><p class="gx-step"></p><h3 class="gx-title"></h3><p class="gx-sub"></p><ol class="gx-list"></ol></div></div>`;
-  const $=s=>root.querySelector(s),stage=$('.gx-stage'),world=$('.gx-world'),list=$('.gx-list'),det=$('.gx-detail');
-  const cur=()=>o.items.filter(x=>path.every(p=>p.d.of(x)===p.v));
-  const leafy=()=>all||path.length>=dims.length;
-  function groups(){const d=dims[path.length],m=new Map();cur().forEach(x=>{const v=d.of(x);m.set(v,(m.get(v)||0)+1);});
-    let g=[...m].map(([v,n])=>({v,n,c:d.tone(v),img:d.img?d.img(v):''}));const one=g.length>3&&g.every(z=>z.c===g[0].c);
-    g.sort(d.order?((a,b)=>d.order.indexOf(a.v)-d.order.indexOf(b.v)):((a,b)=>(b.n-a.n)||String(a.v).localeCompare(String(b.v))));if(one)g.forEach((z,i)=>z.h=(i%7)*16-48);return g;}
-  function nodes(){return leafy()?cur().sort(o.sort).map(x=>({x,v:x.n,c:o.tone(x),s:o.size(x),gold:o.gold(x)})):groups();}
-  function label(){return path.length?path.map(p=>p.v).join(', '):o.home;}
-  function crumbs(){const c=[`<button type="button" data-l="0"${path.length||all?'':' aria-current="true"'}>${esc(o.home)}</button>`].concat(path.map((p,i)=>`<button type="button" data-l="${i+1}"${i===path.length-1&&!all?' aria-current="true"':''}>${esc(p.v)}</button>`));
-    if(all)c.push(`<span>Everything here</span>`);$('.gx-crumbs').innerHTML=c.join('<i aria-hidden="true">/</i>');
-    $('.gx-crumbs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===path.length&&!all)return;path=path.slice(0,l);all=false;draw(-1);});}
-  function side(){const lf=leafy(),n=cur().length,d=dims[path.length];const tot=dims.length+1,step=lf?tot:path.length+1;
-    $('.gx-step').textContent=`Step ${step} of ${tot}, ${lf?o.leafPick:d.pick}`;
-    $('.gx-title').textContent=lf?(path.length?path.map(p=>p.v).reverse().join(' in '):o.home):(path.length?path[path.length-1].v:d.q);
-    $('.gx-sub').textContent=`${n} ${n===1?o.noun[0]:o.noun[1]}${path.length?'':' in all'}`;
-    if(lf&&!mmD.matches){list.className='gx-list cards'+(o.cardsCls?' '+o.cardsCls:'');list.innerHTML=N.map(z=>o.card(z.x)).join('');return;}
-    list.className='gx-list';
-    let h=(path.length&&!lf)?`<li><button type="button" class="gx-row gx-allrow" data-all="1"><span class="gx-no">All</span><span class="gx-nm">Everything in ${esc(path[path.length-1].v)}<small>Skip this step</small></span><span class="gx-ct">${n}</span></button></li>`:'';
-    h+=N.map((z,i)=>`<li><button type="button" class="gx-row${z.gold?' gold':''}" data-i="${i}" style="--c:${z.c}">${z.img?`<img class="gx-th" src="${z.img}" alt="" loading="lazy">`:`<span class="gx-dot"></span>`}<span class="gx-nm">${esc(z.v)}<small>${lf?esc(o.meta(z.x)):''}</small></span><span class="gx-ct">${lf?(z.x.r?'\u2605 '+Number(z.x.r).toFixed(1):''):z.n}</span></button></li>`).join('');
-    list.innerHTML=h;
-    list.querySelectorAll('.gx-row').forEach(b=>{b.onclick=()=>b.dataset.all?(all=true,draw(1)):pick(+b.dataset.i);
-      b.onmouseenter=b.onfocus=()=>{hov=true;mark(+b.dataset.i);};b.onmouseleave=b.onblur=()=>{hov=false;mark(-1);};});}
-  function mark(i){world.querySelectorAll('.gx-layer:last-child .gx-n').forEach((e,j)=>e.classList.toggle('on',j===i||j===sel));}
-  function pick(i){const z=N[i];if(!z)return;if(leafy()){sel=i;mark(i);showDet(z.x);return;}
-    path.push({d:dims[path.length],v:z.v});draw(1);}
-  function showDet(x){det.innerHTML=`<button type="button" class="gx-x" aria-label="Close">Close</button>`+o.detail(x);det.hidden=false;det.querySelector('.gx-x').onclick=()=>{det.hidden=true;sel=-1;mark(-1);};
-    list.querySelectorAll('.gx-row').forEach(b=>b.classList.toggle('sel',+b.dataset.i===sel));}
-  function layout(){const W=stage.clientWidth||900,H=stage.clientHeight||620,n=N.length;rings=[];let left=n,k=0;
-    const lf=leafy();while(left>0){const cap=lf?(k===0?(n<=8?8:6):7+k*5):(k===0?(n<=12?12:9):9+k*6);rings.push(Math.min(cap,left));left-=cap;k++;}
-    const R=rings.length,maxX=W*0.43,minX=W*(R===1?0.37:(lf?0.25:0.27));let idx=0;
-    rings.forEach((cnt,r)=>{const rx=R===1?minX:minX+(maxX-minX)*r/(R-1),ry=Math.min(rx*0.46,H*0.36);
-      for(let j=0;j<cnt;j++,idx++){N[idx].rx=rx;N[idx].ry=ry;N[idx].ph=-Math.PI/2+2*Math.PI*j/cnt+r*0.5;N[idx].sp=(r%2?-1:1)/(1+r*0.6);}});
-    return rings.map((c,r)=>{const z=N[rings.slice(0,r).reduce((a,b)=>a+b,0)];return `<span class="gx-ring" style="width:${2*z.rx}px;height:${2*z.ry}px"></span>`;}).join('');}
-  function place(L){const els=L.querySelectorAll('.gx-n');els.forEach((e,i)=>{const z=N[i];if(!z)return;const a=z.ph+ang*z.sp,dp=Math.sin(a),x=Math.cos(a)*z.rx,y=dp*z.ry,s=0.78+0.3*(dp+1)/2;
-      e.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;e.style.zIndex=100+Math.round(dp*50);e.style.opacity=(0.62+0.38*(dp+1)/2).toFixed(2);});}
-  function tick(t){raf=0;if(!last)last=t;const dt=Math.min(64,t-last);last=t;if(!hov&&det.hidden)ang+=dt*0.00007;const L=world.querySelector('.gx-layer:last-child');if(L)place(L);loop();}
-  function loop(){if(!raf&&vis&&!document.hidden&&mmD.matches&&!mmR.matches)raf=requestAnimationFrame(tick);else last=0;}
-  function stageHTML(){const lf=leafy(),n=cur().length,many=lf&&N.length>16;
-    const core=`<button type="button" class="gx-core" tabindex="-1" ${path.length&&!lf?'data-all="1"':''}><b>${esc(path.length?path[path.length-1].v:o.home)}</b><span>${n} ${n===1?o.noun[0]:o.noun[1]}</span>${path.length&&!lf?'<em>See them all</em>':''}</button>`;
-    const nd=N.map((z,i)=>lf?`<button type="button" class="gx-n gx-leaf${z.gold?' gold':''}${many?' many':''}" tabindex="-1" data-i="${i}" style="--c:${z.c};--s:${z.s}px"><span class="gx-orb"></span><span class="gx-lb"><b>${esc(z.v)}</b>${z.x.r?`<small>\u2605 ${Number(z.x.r).toFixed(1)}</small>`:''}</span></button>`
-      :`<button type="button" class="gx-n" tabindex="-1" data-i="${i}" style="--c:${z.c};--s:${Math.round(N.length>10?32+Math.sqrt(z.n)*9:46+Math.sqrt(z.n)*13)}px;--h:${z.h||0}deg"><span class="gx-orb"${z.img?` style="background-image:url('${z.img}')"`:''}></span><span class="gx-lb"><b>${esc(z.v)}</b><small>${z.n}</small></span></button>`).join('');
-    return layout()+core+nd;}
-  function draw(dir){sel=-1;det.hidden=true;N=nodes();crumbs();side();
-    $('.gx-back').hidden=!path.length&&!all;$('.gx-hint').textContent=leafy()?o.leafHint:'Tap a circle to zoom in';
-    if(!mmD.matches){if(dir)root.scrollIntoView({behavior:mmR.matches?'auto':'smooth',block:'start'});return;}
-    const old=world.querySelector('.gx-layer:last-child'),L=document.createElement('div');L.className='gx-layer'+(leafy()?' leafy':'');L.innerHTML=stageHTML();
-    L.addEventListener('click',e=>{const b=e.target.closest('.gx-n,.gx-core');if(!b)return;if(b.dataset.all){all=true;draw(1);}else if(b.dataset.i)pick(+b.dataset.i);});
-    L.addEventListener('mouseover',e=>{const b=e.target.closest('.gx-n');hov=!!b;mark(b?+b.dataset.i:-1);});L.addEventListener('mouseleave',()=>{hov=false;mark(-1);});
-    place(L);
-    if(old&&dir&&!mmR.matches){L.classList.add(dir>0?'pre-in':'pre-out');world.appendChild(L);void L.offsetWidth;L.classList.remove('pre-in','pre-out');old.classList.add(dir>0?'go-in':'go-out');setTimeout(()=>old.remove(),700);}
-    else{if(old)old.remove();world.appendChild(L);}
-    loop();}
-  $('.gx-back').onclick=()=>{if(all)all=false;else path.pop();draw(-1);};
-  root.querySelectorAll('.gx-mode button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;dims=o.modes[mode].dims;path=[];all=false;root.querySelectorAll('.gx-mode button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw(-1);});
-  stage.addEventListener('pointermove',e=>{if(mmR.matches)return;const r=stage.getBoundingClientRect();world.style.setProperty('--tx',(((e.clientY-r.top)/r.height-.5)*-6).toFixed(2)+'deg');world.style.setProperty('--ty',(((e.clientX-r.left)/r.width-.5)*8).toFixed(2)+'deg');});
-  stage.addEventListener('pointerleave',()=>{world.style.removeProperty('--tx');world.style.removeProperty('--ty');});
-  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&(path.length||all)){if(!det.hidden){det.hidden=true;return;}$('.gx-back').click();}});
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;loop();}).observe(stage);
-  document.addEventListener('visibilitychange',loop);
-  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>draw(0),200);});
-  mmD.addEventListener&&mmD.addEventListener('change',()=>draw(0));
-  draw(0);
-  return {redraw(){draw(0);},go(vals){mode=0;dims=o.modes[0].dims;path=[];all=false;vals.forEach((v,i)=>{if(dims[i])path.push({d:dims[i],v});});root.querySelectorAll('.gx-mode button').forEach((c,i)=>c.setAttribute('aria-pressed',i===0));draw(1);}};
-}
-
-const D_GRP={of:x=>(grpOf(x.c)||GR[1])[0],order:GR.map(g=>g[0]),tone:v=>GR.find(g=>g[0]===v)[2],pick:'pick a kind of help',q:'What do you need help with?'};
-const D_CAT={of:x=>x.c,tone:v=>(grpOf(v)||GR[1])[2],pick:'pick a service',q:'Pick a service'};
-const TR={sponsor:0,pro:1,free:2};
-function askJob(c){const s=document.getElementById('qr-cat');const o=[...s.options].find(o=>o.value===c);if(o)s.value=o.value;document.getElementById('quotes').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('qr-job').focus({preventScroll:true}),700);}
-const GX=Galaxy({id:'gx',items:B,home:'All local pros',noun:['business','businesses'],modes:[{label:'Kinds of help',dims:[D_GRP,D_CAT]}],
-  sort:(u,v)=>((TR[u.tier]??2)-(TR[v.tier]??2))||String(u.n).replace(/^The\s+/i,'').localeCompare(String(v.n).replace(/^The\s+/i,'')),
-  tone:x=>(grpOf(x.c)||GR[1])[2],size:x=>x.tier==='sponsor'?22:15,gold:x=>x.tier==='sponsor'||x.tier==='pro',meta:x=>x.c,card:card,cardsCls:'bzs',
-  leafPick:'pick a business',leafHint:'Tap a star for the phone number',
-  detail:x=>{const tel=String(x.tel||'').replace(/[^0-9+]/g,'');return `<span class="gx-dk">${esc(x.c)}</span>${x.tier==='sponsor'?'<div class="bdgs"><span class="bdg g">Category Sponsor</span></div>':''}<h4>${esc(x.n)}</h4><p class="gx-dn">${esc(x.note)}</p><div class="gx-da">${tel?`<a class="btn" href="tel:${tel}">Call ${esc(x.tel)}</a>`:''}<button type="button" class="ask cta" data-c="${esc(x.c)}">Get help with a job</button></div>`;}});
-document.getElementById('gx').addEventListener('click',e=>{const b=e.target.closest('.ask');if(b)askJob(b.dataset.c);});
-function view(v){document.getElementById('gx').hidden=v!=='gx';document.getElementById('listview').hidden=v==='gx';document.querySelectorAll('.vt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='gx'&&GX)GX.redraw();}
-document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>view(b.dataset.v));
-qEl.addEventListener('input',()=>{if(qEl.value.trim())view('list');});
-pickCat=function(c){const g=grpOf(c);if(!g||!B.some(x=>x.c===c))return;view('gx');GX.go([g[0],c]);document.getElementById('directory').scrollIntoView({behavior:'smooth'});};
 const ld={"@context":"https://schema.org","@type":"ItemList","name":"Local businesses serving The Villages, Florida","itemListElement":B.map((x,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"LocalBusiness","name":x.n,"telephone":x.tel||undefined,"description":x.note,"areaServed":"The Villages, FL"}}))};
 const sld=document.createElement('script');sld.type='application/ld+json';sld.textContent=JSON.stringify(ld);document.head.appendChild(sld);
 </script>
@@ -1295,7 +1224,7 @@ if(location.hash==='#subscribe'){subToggle(true);}
     s.setProperty('--ry',((x-.5)*m).toFixed(2)+'deg');s.setProperty('--rx',((.5-y)*m).toFixed(2)+'deg');
     s.setProperty('--mx',(x*100).toFixed(1)+'%');s.setProperty('--my',(y*100).toFixed(1)+'%');
     s.setProperty('--px',((x-.5)*2).toFixed(3));s.setProperty('--py',((y-.5)*2).toFixed(3));}
-  document.addEventListener('pointermove',function(e){var t=e.target&&e.target.closest?e.target.closest('.card,.sqt,.place,.susan-photo'):null;
+  document.addEventListener('pointermove',function(e){var t=e.target&&e.target.closest?e.target.closest('.card:not(.dc),.dc .ph,.sqt,.place,.susan-photo'):null;
     if(t!==cur){if(cur)clear(cur);cur=t;if(cur)cur.classList.add('tilting');}ev=e;if(cur&&!raf)raf=requestAnimationFrame(draw);},{passive:true});
   document.documentElement.addEventListener('pointerleave',function(){if(cur){clear(cur);cur=null;}});
 })();
