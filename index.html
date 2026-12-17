@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/site.css?v=20261217s">
+<link rel="stylesheet" href="/site.css?v=20261217t">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1600&q=80" imagesrcset="https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1080&q=80 1080w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=2400&q=80 2400w" imagesizes="100vw">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/", "email": "creative@1920studios.com", "areaServed": {"@type": "Place", "name": "The Villages, Florida"}, "parentOrganization": {"@type": "Organization", "name": "1920 Studios", "url": "https://1920studios.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/"}</script>
@@ -1143,8 +1143,8 @@ const SHORT={'Golf carts and auto':'Golf carts','Cleaning, moving and home watch
 const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||ICO.All}</svg>`;
 function chips(){const el=document.getElementById('chips');
   const G=GR.filter(g=>g[1].some(c=>USED.includes(c)));
-  el.innerHTML=[['All','',B.length]].concat(G.map(g=>[g[0],g[0],B.filter(x=>g[1].includes(x.c)).length])).map(([l,v,n])=>`<button type="button" class="cat" aria-pressed="${grp===v}" data-v="${esc(v)}" title="${esc(l)}, ${n}">${ico(l)}<span>${esc(v?(SHORT[l]||l):'All')}</span></button>`).join('');
-  el.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{grp=(grp===b.dataset.v?'':b.dataset.v);active='';dEl.value='';all=false;chips();render();});}
+  el.innerHTML=[['All','',B.length]].concat(G.map(g=>[g[0],g[0],B.filter(x=>g[1].includes(x.c)).length])).map(([l,v,n])=>`<button type="button" class="cbt" aria-pressed="${grp===v}" data-v="${esc(v)}" title="${esc(l)}, ${n}">${ico(l)}<span>${esc(v?(SHORT[l]||l):'All')}</span></button>`).join('');
+  el.querySelectorAll('.cbt').forEach(b=>b.onclick=()=>{grp=(grp===b.dataset.v?'':b.dataset.v);active='';dEl.value='';all=false;chips();render();});}
 function pickCat(c){active=USED.includes(c)?c:'';const g=grpOf(active);grp=g?g[0]:'';dEl.value=active;qEl.value='';lq.value='';all=false;chips();go('#directory');}
 const PH={'Golf carts and auto':['1780598316826-48d64c225609','1646606625592-7d61da12cff0','1503376780353-7e6692767b70'],
  'Home repairs':['1621905251189-08b45d6a269e','1585704032915-c3400ca199e7','1504148455328-c376907d081c'],
@@ -1154,10 +1154,10 @@ const PH={'Golf carts and auto':['1780598316826-48d64c225609','1646606625592-7d6
  Pets:['1587300003388-59208cc962cb','1548199973-03cce0bbc87b'],
  'Money, legal and real estate':['1560518883-ce09059eeffa','1600880292203-757bb62b4baf'],
  'Tech help':['1486312338219-ce68d2c6f44d','1517694712202-14dd9538aa97']};
-const hsh=s=>{let h=7;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;};
+let PC={};const hsh=s=>{let h=7;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;};
 const uph=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=70`;
 function card(x){const sp=x.tier==='sponsor',pro=x.tier==='pro';const tel=String(x.tel||'').replace(/[^0-9+]/g,'');const g=grpOf(x.c);
-  const A=PH[g?g[0]:'Home repairs']||PH['Home repairs'],id=A[hsh(x.n)%A.length];
+  const A=PH[g?g[0]:'Home repairs']||PH['Home repairs'],id=A[((PC[g?g[0]:'x']=(PC[g?g[0]:'x']??hsh(x.n))+1))%A.length];
   return `<li class="card dc bz${sp?' feat':''}">
     <div class="ph"><img src="${uph(id,640,400)}" srcset="${uph(id,480,300)} 480w, ${uph(id,800,500)} 800w" sizes="(max-width:640px) 92vw, (max-width:1100px) 46vw, 30vw" alt="" loading="lazy" decoding="async"><span class="cu">${esc(x.c)}</span>${sp?'<span class="tag">Category Sponsor</span>':pro?'<span class="tag">Pro</span>':''}</div>
     <div class="cb"><h3>${esc(x.n)}</h3>
@@ -1169,7 +1169,7 @@ function render(){
   const show=(all||L.length<=16)?L:L.slice(0,12);
   document.getElementById('count').textContent=L.length+(L.length===1?' business':' businesses');
   document.getElementById('none').hidden=L.length>0;const mb=document.getElementById('moreBtn');mb.parentElement.hidden=show.length>=L.length;mb.textContent='Show all '+L.length+' businesses';
-  document.getElementById('grid').innerHTML=show.map(card).join('');
+  PC={};document.getElementById('grid').innerHTML=show.map(card).join('');
   document.querySelectorAll('#grid .ask').forEach(b=>b.onclick=()=>{const s=document.getElementById('qr-cat');const o=[...s.options].find(o=>o.value===b.dataset.c);if(o)s.value=o.value;document.getElementById('quotes').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('qr-job').focus({preventScroll:true}),700);});
 }
 document.getElementById('ev').innerHTML=EV.map(e=>`<a class="fact" href="${e.l}"${e.l.indexOf('http')===0?' target="_blank" rel="noopener"':''}><b>${esc(e.d)}</b><span>${esc(e.t)}, ${esc(e.w)}</span></a>`).join('');
