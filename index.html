@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/site.css?v=20261217h">
+<link rel="stylesheet" href="/site.css?v=20261217i">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1600&q=80" imagesrcset="https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1080&q=80 1080w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1780598316826-48d64c225609?auto=format&fit=crop&w=2400&q=80 2400w" imagesizes="100vw">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/", "email": "creative@1920studios.com", "areaServed": {"@type": "Place", "name": "The Villages, Florida"}, "parentOrganization": {"@type": "Organization", "name": "1920 Studios", "url": "https://1920studios.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The Villages Catalogue", "url": "https://thevillagescatalogue.com/"}</script>
@@ -103,9 +103,16 @@
   <div class="wrap">
     <div class="shead reveal"><div><span class="kicker"><b>01</b> The directory</span><h2 id="d-h">Local pros, <i>on call.</i></h2>
       <p class="lead">Real local businesses with direct phone numbers. Always confirm licenses and get a written estimate.</p></div></div>
-    <div class="filters"><div class="chips" id="chips" role="toolbar" aria-label="Categories"></div><span class="count" id="count" aria-live="polite"></span></div>
-    <ol class="menu" id="grid"></ol>
-    <div class="none" id="none" hidden>No matches yet. <a href="#quotes">Tell us the job</a> and we’ll help you find someone.</div>
+    <div class="fbar">
+      <div class="chips" id="chips" role="toolbar" aria-label="Kinds of help"></div>
+      <div class="filters">
+        <div class="fsearch"><label class="skip" for="lq">Search businesses</label><input id="lq" type="search" placeholder="Search by name or service" autocomplete="off"></div>
+        <label class="skip" for="dcat">Category</label><select id="dcat"><option value="">Every category</option></select>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <ol class="cards bzs" id="grid"></ol>
+    <div class="none" id="none" hidden><p>No one listed for that yet.</p><a class="btn btn-line" href="#quotes">Tell us the job</a><a class="none-l" href="#susan">Or ask Susan who to call</a></div>
     <div class="more"><button class="btn btn-line" id="moreBtn" type="button">View all businesses</button></div>
   </div>
 </section>
@@ -1112,23 +1119,38 @@ let UPDATES=[
   {kind:"news",text:"Looking for dinner? Browse restaurants on The Villages Food",link:"https://thevillagesfood.com/"},
 ];
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const qEl=document.getElementById('q');let active='',all=false;
+const GR=[
+ ['Golf carts and auto',['Golf Carts','Auto','Window Tinting'],'#6E2A22'],
+ ['Home repairs',['HVAC / AC','Plumbing','Electricians','Home / Handyman','Roofing','Painting','Garage Doors','Flooring','Appliance Repair','Locksmith','Gutters','Windows & Sunrooms','Blinds & Shutters','Water Treatment','Solar','Concrete Coatings','Screen Enclosures'],'#23443A'],
+ ['Yard and pool',['Lawn & Landscaping','Pest Control','Pools & Patios','Pressure Washing','Tree Service','Landscape Curbing','Irrigation','Window Cleaning'],'#4A5631'],
+ ['Cleaning, moving and home watch',['Cleaning','Moving','Storage','Home Watch','Mattress / Furniture'],'#7E6233'],
+ ['Health',['Healthcare','Hearing Care','Eye Care','Mobility / Medical'],'#1E2F45'],
+ ['Pets',['Pet Services','Veterinary','Pet Waste Removal'],'#8E4F38'],
+ ['Money, legal and real estate',['Real Estate','Insurance','Legal / Estate','Financial / Tax'],'#2B2420'],
+ ['Tech help',['Computer / Tech'],'#4A2C3A']];
+const grpOf=c=>GR.find(g=>g[1].includes(c));
+const qEl=document.getElementById('q'),lq=document.getElementById('lq'),dEl=document.getElementById('dcat');let active='',grp='',all=false;
 const USED=CATS.filter(c=>B.some(x=>x.c===c));
 function go(h){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'});render();}
-function chips(){document.getElementById('chips').innerHTML=['All'].concat(USED).map(c=>{const v=c==='All'?'':c;return `<button type="button" class="chip" aria-pressed="${active===v}" data-v="${esc(v)}">${esc(c)}</button>`;}).join('');
-  document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{active=(active===b.dataset.v?'':b.dataset.v);chips();render();});}
-function pickCat(c){active=USED.includes(c)?c:'';qEl.value='';chips();go('#directory');}
+function fillCats(){dEl.innerHTML='<option value="">Every category</option>'+GR.map(g=>{const cs=g[1].filter(c=>USED.includes(c));return cs.length?`<optgroup label="${esc(g[0])}">${cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'';}).join('');}
+function chips(){const el=document.getElementById('chips');
+  el.innerHTML=[['All','']].concat(GR.filter(g=>g[1].some(c=>USED.includes(c))).map(g=>[g[0],g[0]])).map(([l,v])=>`<button type="button" class="chip" aria-pressed="${grp===v}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{grp=(grp===b.dataset.v?'':b.dataset.v);active='';dEl.value='';all=false;chips();render();});}
+function pickCat(c){active=USED.includes(c)?c:'';const g=grpOf(active);grp=g?g[0]:'';dEl.value=active;qEl.value='';lq.value='';all=false;chips();go('#directory');}
+function card(x){const sp=x.tier==='sponsor',pro=x.tier==='pro';const tel=String(x.tel||'').replace(/[^0-9+]/g,'');const g=grpOf(x.c);
+  const ini=(String(x.n).replace(/^The\s+/i,'').replace(/[^A-Za-z0-9]/g,'').charAt(0)||'V').toUpperCase();
+  return `<li class="card bz${sp?' feat':''}" style="--t:${g?g[2]:'#23443A'}">
+    <div class="cv"><span class="fr"></span><span class="ini">${ini}</span><span class="cu">${esc(x.c)}</span></div>
+    <div class="cb">${sp?'<div class="bdgs"><span class="bdg g">Category Sponsor</span></div>':pro?'<div class="bdgs"><span class="bdg g">Pro</span></div>':''}<h3>${esc(x.n)}</h3><p class="cm">${esc(x.c)}</p>
+      <p class="nt">${esc(x.note)}</p>
+      <div class="acts2">${tel?`<a class="call" href="tel:${tel}">Call ${esc(x.tel)}</a>`:''}<button type="button" data-c="${esc(x.c)}" class="ask cta">Get help with a job</button></div></div></li>`;}
 function render(){
-  const q=qEl.value.trim().toLowerCase();const rank={sponsor:0,pro:1,free:2};
-  const L=B.filter(x=>(!active||x.c===active)&&(!q||(x.n+' '+x.c+' '+x.note).toLowerCase().includes(q))).sort((u,v)=>((rank[u.tier]??2)-(rank[v.tier]??2))||((v.r||0)-(u.r||0)));
-  const show=(all||q||active)?L:L.slice(0,10);
-  document.getElementById('count').textContent=L.length+(L.length===1?' business':' businesses')+(active?' in '+active:'');
-  document.getElementById('none').hidden=L.length>0;document.getElementById('moreBtn').parentElement.hidden=show.length>=L.length;
-  document.getElementById('grid').innerHTML=show.map((x,i)=>{const sp=x.tier==='sponsor',pro=x.tier==='pro';const tel=String(x.tel||'').replace(/[^0-9+]/g,'');
-    return `<li class="row${sp?' feat':''}"><span class="no">${String(i+1).padStart(2,'0')}</span>
-      <div>${sp?'<span class="tier">Category Sponsor</span>':pro?'<span class="tier">Pro</span>':''}<h3>${esc(x.n)}</h3><div class="meta">${esc(x.c)}</div><div class="note">${esc(x.note)}</div></div>
-      <div class="tags">${tel?`<span>${esc(x.tel)}</span>`:''}</div>
-      <div class="acts">${tel?`<a href="tel:${tel}">Call</a>`:''}<button type="button" data-c="${esc(x.c)}" class="ask quiet">Get help</button></div></li>`;}).join('');
+  const q=lq.value.trim().toLowerCase();const rank={sponsor:0,pro:1,free:2};const G=grp?GR.find(g=>g[0]===grp):null;
+  const L=B.filter(x=>(!active||x.c===active)&&(active||!G||G[1].includes(x.c))&&(!q||(x.n+' '+x.c+' '+x.note).toLowerCase().includes(q))).sort((u,v)=>((rank[u.tier]??2)-(rank[v.tier]??2))||((v.r||0)-(u.r||0)));
+  const show=(all||L.length<=15)?L:L.slice(0,12);
+  document.getElementById('count').textContent=L.length+(L.length===1?' business':' businesses');
+  document.getElementById('none').hidden=L.length>0;const mb=document.getElementById('moreBtn');mb.parentElement.hidden=show.length>=L.length;mb.textContent='Show all '+L.length+' businesses';
+  document.getElementById('grid').innerHTML=show.map(card).join('');
   document.querySelectorAll('#grid .ask').forEach(b=>b.onclick=()=>{const s=document.getElementById('qr-cat');const o=[...s.options].find(o=>o.value===b.dataset.c);if(o)s.value=o.value;document.getElementById('quotes').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('qr-job').focus({preventScroll:true}),700);});
 }
 document.getElementById('ev').innerHTML=EV.map(e=>`<a class="fact" href="${e.l}"${e.l.indexOf('http')===0?' target="_blank" rel="noopener"':''}><b>${esc(e.d)}</b><span>${esc(e.t)}, ${esc(e.w)}</span></a>`).join('');
@@ -1142,8 +1164,10 @@ fetch('/blog.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(b=>{
 }).catch(()=>{});
 document.querySelectorAll('.quick button,a[data-c].place').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();pickCat(b.dataset.c);}));
 document.getElementById('moreBtn').onclick=()=>{all=true;render();};
-qEl.addEventListener('input',()=>{if(qEl.value)active='';chips();render();});
-chips();render();
+qEl.addEventListener('input',()=>{lq.value=qEl.value;if(qEl.value){active='';grp='';dEl.value='';}chips();render();});
+lq.addEventListener('input',()=>{all=false;render();});
+dEl.addEventListener('change',()=>{active=dEl.value;const g=grpOf(active);grp=g?g[0]:'';all=false;chips();render();});
+fillCats();chips();render();
 const ld={"@context":"https://schema.org","@type":"ItemList","name":"Local businesses serving The Villages, Florida","itemListElement":B.map((x,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"LocalBusiness","name":x.n,"telephone":x.tel||undefined,"description":x.note,"areaServed":"The Villages, FL"}}))};
 const sld=document.createElement('script');sld.type='application/ld+json';sld.textContent=JSON.stringify(ld);document.head.appendChild(sld);
 </script>
