@@ -84,7 +84,7 @@
   <div class="wrap intro">
     <div class="reveal">
       <span class="kicker"><b>The directory</b></span>
-      <p class="stmt">91 local businesses. 45 kinds of help. Direct phone numbers. <i>The neighbors you call first.</i></p>
+      <p class="stmt"><span id="total">94</span> local businesses. 45 kinds of help. Direct phone numbers. <i>The neighbors you call first.</i></p>
       <div class="index">
         <a href="#directory"><span class="n">01</span><span class="t">Find who to call<small>Need a pro? Browse the directory by category.</small></span><span class="a">Directory</span></a>
         <a href="#quotes"><span class="n">02</span><span class="t">Get help with a job<small>Tell us what you need and we’ll point you to local pros.</small></span><span class="a">Describe it</span></a>
@@ -1097,10 +1097,37 @@ const B=[
 "tier": "sponsor",
 "tel": "(877) 699-7667",
 "note": "Locally owned, veteran- and law enforcement-founded pet waste removal serving homeowners, HOAs and communities throughout The Villages and surrounding areas. Weekly and flexible service plans, sanitized equipment and a no-judgment guarantee. Discounts for seniors, veterans and first responders. Book online at poopityscoopfl.com."
+},
+{
+"n": "Cartfixer",
+"c": "Golf Carts",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 433-5411",
+"note": "Mobile golf cart repair that comes to you, serving The Villages and Lady Lake. Led by Michael Thomas, with more than 30 years of experience. Works on Club Car, EZGO, Yamaha, Tomberlin and other brands."
+},
+{
+"n": "CoolVu of The Villages",
+"c": "Window Tinting",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(352) 757-0290",
+"note": "Locally owned window film company run by Jay Kastar and Christina Husar. Solar, ceramic, privacy and security films for homes and businesses, with free on-site estimates. Serves The Villages, Lady Lake, Summerfield, Oxford and Wildwood. Mon to Fri 9am to 5pm."
+},
+{
+"n": "My Local Pet Sitter",
+"c": "Pet Services",
+"r": 0,
+"v": false,
+"tier": "free",
+"tel": "(845) 323-8812",
+"note": "In-home pet sitting based in The Villages. Drop-in visits, overnight stays, dog walking, medication help and rides to the vet or groomer, plus plant and mail care while you are away. Every day 8am to 6pm."
 }
 ];
 const EV=[
- {d:"Saturdays, 9am to 1pm",t:"Brownwood Farmers Market",w:"Brownwood Paddock Square",l:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
+ {d:"Saturdays, 9am to 2pm",t:"Brownwood Farmers Market",w:"Brownwood Paddock Square",l:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
  {d:"Every night",t:"Free live music",w:"All three town squares",l:"https://www.thevillagesentertainment.com/nightly-entertainment/"},
  {d:"First full week, monthly",t:"Market Nights",w:"Spanish Springs, Lake Sumter and Brownwood",l:"https://www.thevillagesentertainment.com/hometown-market/"},
  {d:"Hungry?",t:"Where to eat tonight",w:"The Villages Food",l:"https://thevillagesfood.com/"},
@@ -1112,7 +1139,7 @@ let NEWS=[
 ];
 let UPDATES=[
   {kind:"news",text:"The Villages Health primary care is now part of CenterWell Senior Primary Care",link:"https://thevillageshealth.com/"},
-  {kind:"news",text:"Brownwood Farmers Market runs Saturdays from 9am to 1pm",link:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
+  {kind:"news",text:"Brownwood Farmers Market runs Saturdays from 9am to 2pm",link:"https://www.thevillages.com/whats-new/health-wellness/visit-brownwood-farmers-market/"},
   {kind:"news",text:"Looking for dinner? Browse restaurants on The Villages Food",link:"https://thevillagesfood.com/"},
 ];
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1127,6 +1154,7 @@ const GR=[
  ['Tech help',['Computer / Tech'],'#4A2C3A']];
 const grpOf=c=>GR.find(g=>g[1].includes(c));
 const qEl=document.getElementById('q'),lq=document.getElementById('lq'),dEl=document.getElementById('dcat');let active='',grp='',all=false;
+document.getElementById("total").textContent=B.length;
 const USED=CATS.filter(c=>B.some(x=>x.c===c));
 function go(h){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'});render();}
 function fillCats(){dEl.innerHTML='<option value="">Every category</option>'+GR.map(g=>{const cs=g[1].filter(c=>USED.includes(c));return cs.length?`<optgroup label="${esc(g[0])}">${cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'';}).join('');}
@@ -1177,7 +1205,7 @@ document.getElementById('buzz').innerHTML=NEWS.map(n=>`<a class="li" href="${n.l
 document.getElementById('ups').innerHTML=UPDATES.map(u=>`<a class="li" href="${u.link}" target="_blank" rel="noopener"><span class="k">News</span><b>${esc(u.text)}</b></a>`).join('');
 const WIMG=["/photo-lake-sumter-landing.jpg", "/photo-spanish-springs-day.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Oranges_for_sale_at_a_farmers_market_in_The_Villages_Florida.jpg/960px-Oranges_for_sale_at_a_farmers_market_in_The_Villages_Florida.jpg"];
 function postId(p){return 'post-'+(p.image&&p.image.match(/\d{4}-\d\d-\d\d/)?p.image.match(/\d{4}-\d\d-\d\d/)[0]:String(p.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40));}
-fetch('/blog.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(b=>{
+Promise.all(['/blog.json','/recaps.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(a=>{const t=p=>Date.parse(String(p.date||'').split('\u00b7')[0])||0;return {posts:a.flatMap(b=>(b&&b.posts)||[]).map((p,i)=>[p,i]).sort((x,y)=>t(y[0])-t(x[0])||x[1]-y[1]).map(x=>x[0])};}).then(b=>{
   const P=(b&&b.posts||[]).slice(0,3);if(!P.length){document.getElementById('weekly').hidden=true;return;}
   document.getElementById('posts').innerHTML=P.map((p,i)=>`<a class="post-card" href="/blog.html#${postId(p)}"><div class="im"><img src="${WIMG[i%WIMG.length]}" alt="" loading="lazy"></div><span class="d">${esc(String(p.date||'').split('\u00b7')[0])}</span><h3>${esc(String(p.title||'').replace(/\s+[-\u2013\u2014]\s+/g,', '))}</h3></a>`).join('');
 }).catch(()=>{});
